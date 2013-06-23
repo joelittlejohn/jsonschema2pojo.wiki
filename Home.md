@@ -1,0 +1,1 @@
+Welcome to the jsonschema2pojo22 wiki!
