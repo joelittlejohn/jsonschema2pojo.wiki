@@ -1,10 +1,10 @@
 There are currently **four** ways to use jsonschema2pojo:
 
-1. **as a maven plugin** using *jsonschema2pojo-maven-plugin*
-1. **via the command line** using *jsonschema2pojo-cli*
-1. **as an ant task** using *jsonschema2pojo-ant*
+1. **as a maven plugin** using *[jsonschema2pojo-maven-plugin](Getting-Started#the-maven-plugin)*
+1. **via the command line** using *[jsonschema2pojo-cli](Getting-Started#the-command-line-interface)*
+1. **as an ant task** using *[jsonschema2pojo-ant](Getting-Started#the-ant-task)*
 1. **as a gradle plugin** using *[gradle-jsonschema2pojo-plugin](https://github.com/ben-manes/gradle-jsonschema2pojo-plugin)*
-1. **directly from your code (embedded)** using *jsonschema2pojo-core*
+1. **directly from your code (embedded)** using *[jsonschema2pojo-core](Getting-Started#using-jsonschema2pojo-within-your-java-project-embedded)*
 
 First though, we need to create a valid JSON Schema document. If you don't have one to hand, you can use the Address example found here: 
 
