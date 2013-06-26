@@ -20,11 +20,11 @@ When contributing, you may often find unit tests (and TDD) helpful and you're fr
 
 The **Annotator** implementations attach annotations to generated Java types for compatibility with libraries like Jackson or JSR-303.
 
-The **!SchemaStore** caches schemas read during generation.
+The **SchemaStore** caches schemas read during generation.
 
-The **!GenerationConfig** holds all configuration values (mostly user specified) that influence type generation.
+The **GenerationConfig** holds all configuration values (mostly user specified) that influence type generation.
 
-The **concrete !SchemaRule implementations** read JSON schema nodes and make calls on the `CodeModel` (and it's children) to generate Java types.
+The **concrete SchemaRule implementations** read JSON schema nodes and make calls on the CodeModel (and it's children) to generate Java types.
 
 ## Common contributions
 
