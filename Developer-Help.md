@@ -16,7 +16,7 @@ When contributing, you may often find unit tests (and TDD) helpful and you're fr
 
 ## Architecture of *jsonschema2pojo*
 
-http://wiki.jsonschema2pojo.googlecode.com/git/images/uml-main.png
+[[http://wiki.jsonschema2pojo.googlecode.com/git/images/uml-main.png]]
 
 The **Annotator** implementations attach annotations to generated Java types for compatibility with libraries like Jackson or JSR-303.
 
