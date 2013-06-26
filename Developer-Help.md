@@ -1,17 +1,8 @@
-# Notes to help contributors and developers working with the codebase.
+## Forking
 
-Help for developers:
-<wiki:toc max_depth="3" />
+Create your own fork of the repo, then `git clone` your fork to create a local repository to work with.
 
-## Cloning the source
-
-Create your own clone to work with here:
-
-https://code.google.com/p/jsonschema2pojo/source/checkout
-
-Now `git clone` your new clone to create a local repository to work with.
-
-If your interested in contributing your changes, I recommend you use [feature branches](http://nvie.com/posts/a-successful-git-branching-model/), keeping the changes in each branch tightly focused to a single feature. Branching in this way makes code review and merging into the core easier.
+If your interested in contributing your changes, I recommend you use [feature branches](http://nvie.com/posts/a-successful-git-branching-model/), keeping the changes in each branch tightly focused to a single feature. Branching in this way makes managing pull requests, code review and merging into the core easier.
 
 ## Running the test suite
 
