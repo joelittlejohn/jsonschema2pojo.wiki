@@ -1,8 +1,5 @@
-# How to get started with jsonschema2pojo and generate your first Java classes
+There are currently **four** ways to use jsonschema2pojo:
 
-# Getting started
-
-There are currently **four** ways to use jsonschema2pojo
 1. **as a maven plugin** using *jsonschema2pojo-maven-plugin*
 1. **via the command line** using *jsonschema2pojo-cli*
 1. **as an ant task** using *jsonschema2pojo-ant*
@@ -18,6 +15,7 @@ http://www.json-schema.org/address
 The Maven plugin provides a [generate](http://wiki.jsonschema2pojo.googlecode.com/git/site/0.3.6/generate-mojo.html) goal that is by default attached to the `generate-sources` phase of your build. Our artifacts deployed to the [Maven central repo](http://search.maven.org).
 
 Place the example address schema into `src/main/resources/schema` and edit your pom.xml to include the following in the `<build>` section:
+```xml
         <plugins>
             <plugin>
                 <groupId>com.googlecode.jsonschema2pojo</groupId>
@@ -36,8 +34,9 @@ Place the example address schema into `src/main/resources/schema` and edit your 
                 </executions>
             </plugin>
         </plugins>
-
+```
 The generated types target Java 6, so if you haven't already then you'll need to set your source/target version to 1.6 or higher by adding the following to the `<build>` section of your pom:
+```xml
         <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-compiler-plugin</artifactId>
@@ -46,8 +45,9 @@ The generated types target Java 6, so if you haven't already then you'll need to
                 <target>1.6</target>
             </configuration>
         </plugin>
-
+```
 At present the generated types depend on Commons Lang for `equals`, `hashCode` and `toString`. Some schema constructs will also cause parser hints in the form of Jackson annotaions. To compile your generated types, you'll need to make the necessary additions to your `<dependencies>`:
+```xml
         <dependency>
             <groupId>commons-lang</groupId>
             <artifactId>commons-lang</artifactId>
@@ -58,8 +58,8 @@ At present the generated types depend on Commons Lang for `equals`, `hashCode` a
             <artifactId>jackson-databind</artifactId>
             <version>2.0.0</version>
         </dependency>
-
-Finally, on running {{{mvn package}}} you'll see a newly generated file {{{target/java-gen/com/example/types/Address.java}}}. You should also notice that the {{{com.example.types.Address}}} class has been compiled and included in your project bundle.
+```
+Finally, on running `mvn package` you'll see a newly generated file `target/java-gen/com/example/types/Address.java`. You should also notice that the `com.example.types.Address` class has been compiled and included in your project bundle.
 
 ## The command line interface
 
@@ -93,7 +93,7 @@ To invoke the *jsonschema2pojo* Ant task, you'll need to download the latest tas
 Either place the downloaded jars in `$ANT_HOME/lib`, or place them in a folder of your choosing.
 
 Now simply add a the `taskdef` task to your `build.xml` to make the jsonschema2pojo task available. Once the `taskdef` has been added, you can invoke the task. E.g.
-
+```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <project name="myproject" default="generate">
     
@@ -112,18 +112,18 @@ Now simply add a the `taskdef` task to your `build.xml` to make the jsonschema2p
         </target>
     
     </project>
-
+```
 
 ## Using jsonschema2pojo within your Java project (embedded)
 
 To use the jsonschema2pojo API directly from a Java application you'll need to add the `jsonschema2pojo-core` jar to your build path. You can obtain this by [downloading the latest jar](http://repo1.maven.org/maven2/com/googlecode/jsonschema2pojo/jsonschema2pojo-core/0.3.6/jsonschema2pojo-core-0.3.6.jar) or by adding the following dependency to your Maven project:
-
+```xml
         <dependency>
             <groupId>com.googlecode.jsonschema2pojo</groupId>
             <artifactId>jsonschema2pojo-core</artifactId>
             <version>0.3.6</version>
         </dependency>
-
+```
 If you're not using Maven, you'll need to gather some further dependencies:
 - [CodeModel 2.4.1](http://repo1.maven.org/maven2/com/sun/codemodel/codemodel/2.4.1/codemodel-2.4.1.jar)
 - [Commons Lang 2.4](http://repo1.maven.org/maven2/commons-lang/commons-lang/2.4/commons-lang-2.4.jar)
@@ -133,8 +133,7 @@ If you're not using Maven, you'll need to gather some further dependencies:
 
 Now you're ready to use the jsonschema2pojo schema mapper in your code:
 
-<wiki:comment>BEGIN EXAMPLE</wiki:comment>
-    
+```java
     JCodeModel codeModel = new JCodeModel();
     
     URL source = new URL("file:///path/to/my/schema.json");
@@ -142,5 +141,4 @@ Now you're ready to use the jsonschema2pojo schema mapper in your code:
     new SchemaMapper().generate(codeModel, "ClassName", "com.example", source);
     
     codeModel.build(new File("output"));
-    
-<wiki:comment>END EXAMPLE</wiki:comment>
+```
