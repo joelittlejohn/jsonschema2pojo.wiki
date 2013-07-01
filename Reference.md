@@ -2,7 +2,7 @@
 
 Rules listed as not supported are generally ignored. You **can** include the unsupported rules in your JSON schema, they will simply have no effect on the generated Java types. 
 
-Many of the features listed as unsupported are simply because those schema rules that are non-structural, and have no useful part to play when generating Java types from a schema.
+Many of the features listed as unsupported are marked as such because they are non-structural, and have no useful part to play when generating Java types from a schema.
 
 <table>
   <tr><td>**JSON Schema rule**</td><td>**Supported**</td><td>**Since**</td><td>**Note**</td></tr>
