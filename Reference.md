@@ -1,8 +1,3 @@
-# Full reference of the supported JSON Schema rules and their effect on generated Java types.
-
-**Contents:**
-<wiki:toc />
-
 # Schema feature support
 
 Rules listed as not supported are generally ignored. You **can** include the unsupported rules in your JSON schema, they will simply have no effect on the generated Java types. 
@@ -45,6 +40,7 @@ Many of the features listed as unsupported are simply because those schema rules
 For each property present in the 'properties' definition, we add a property to a given Java class according to the [JavaBeans spec](http://www.oracle.com/technetwork/java/javase/documentation/spec-136004.html). A private field is added to the parent class, along with accompanying accessor methods (getter and setter).
 
 E.g. json schema
+```json
     {
         "type" : "object",
         "properties" : {
@@ -53,9 +49,9 @@ E.g. json schema
             }
         }
     }
-
+```
 resulting Java type:
-
+```java
     public class MyObject {
         private String foo;
         public String getFoo() {
@@ -65,18 +61,18 @@ resulting Java type:
            this.foo = foo;
         }
     }
-
+```
 If the generate-builders property is set to `true`, then a builder method is also added: 
-
+```java
         public MyObject withFoo(String foo) {
             this.foo = foo;
             return this;
         }
-
+```
 These builder methods allow easy, one-liner construction and initialization of objects, like:
-
+```java
     MyObject o = new MyObject().withFoo("foo").withBar("bar").withBaz("baz");
-
+```
 ## type
 
 When encountering the type attribute (e.g. for properties), jsonschema2pojo maps schema types as follows:
@@ -106,20 +102,20 @@ the generated type (with appropriate accessors). The accessors are
 annotated to allow Jackson to marshal/unmarshal unrecognised (additional) properties found in JSON data from/to this map.
 
 So, schema file myObject.json like:
-
+```json
     {
         "type" : "object"
     }
-
+```
 or
-
+```json
     {
         "type" : "object",
         "additionalProperties" : {}
     }
-
+```
 produces:
-
+```java
     public class MyObject {
     
         private java.util.Map<String, Object> additionalProperties = new java.util.HashMap<String, Object>();
@@ -135,19 +131,20 @@ produces:
         }
     
     }
-
+```
 If the additionalProperties node is present and specifies a schema, then an "additionalProperties" map is added to the generated type and map values will be restricted according to the additionalProperties schema.
 
 So, schema file myObject.json like:
+```json
     {
         "type" : "object",
         "additionalProperties" : {
             "type" : "number"
         }
     }
-
+```
 produces:
-
+```java
     public class MyObject {
     
         private java.util.Map<String, Double> additionalProperties = new java.util.HashMap<String, Double>();
@@ -163,19 +160,20 @@ produces:
         }
     
     }
-
+```
 Where the additionalProperties schema species a type `object`, map values will be restricted to instances of a newly generated Java type. If the given schema does not specify the =javaType= property, the name of the newly generated type will be derived from the parent type name and the suffix 'Property'.
 
 So, schema file myObject.json like:
+```json
     {
         "type" : "object",
         "additionalProperties" : {
             "type" : "object"
         }
     }
-
+```
 produces:
-
+```java
     public class MyObject {
     
         private java.util.Map<String, MyObjectProperty> additionalProperties = new java.util.HashMap<String, MyObjectProperty>();
@@ -191,14 +189,13 @@ produces:
         }
     
     }
-
+```
 ## items
 
 The 'items' rule defines a schema for the contents of an array. In generated Java types, the value of 'items' dictates the generic type of Lists and Sets.
 
 So, this example JSON Schema:
-
-
+```json
     {
         "type" : "object",
         "properties" : {
@@ -210,7 +207,7 @@ So, this example JSON Schema:
             }
         }
     }
-
+```
 produces a property called myArrayProperty of type `List<String>` in the generated Java type. If items itself declares a complex type (`"type" : "object"`) then the generic type of the List or Set will itself be a generated type e.g. `List<MyComplexType>`. 
 
 ## required
@@ -238,7 +235,7 @@ When a generated type includes a property of type "enum", the generated enum typ
 The actual enum value is held in a 'value' property inside the enum constants. The generated enum type also includes annotations that allow Jackson to correctly marshal/unmarshal JSON values, even when the actual values contain spaces, start with digits, or contain other characters that cannot legally form part of the Java enum constant name.
 
 So, if we declare a schema myObject.json with an enum property:
-
+```json
     {
         "type" : "object",
         "properties" : {
@@ -248,9 +245,9 @@ So, if we declare a schema myObject.json with an enum property:
             }
         }
     }
-
+```
 we see a generated MyObject Java type with an inner enum type like:
-
+```java
     @Generated("com.googlecode.jsonschema2pojo")
     public static enum MyEnum {
     
@@ -280,7 +277,7 @@ we see a generated MyObject Java type with an inner enum type like:
         }
     
     }
-
+```
 ## default
 
 Using the default rule in your JSON Schema causes the corresponding property in your generated Java type to be initialised with a default value. You'll see the default value is assigned during field declaration.
@@ -342,32 +339,32 @@ How *jsonschema2pojo* maps format values to Java types:
 When the extends rule is encountered in your JSON schema (to indicate that one type extends another), this will produce an `extends` relationship in your generated Java types. That extends value can be a schema given in-line, or referenced using `$ref`.
 
 As an example, lets imagine a file `flower.json` with the following content:
-
+```json
     {
         "type" : "object"
     }
-
+```
 and a second file `rose.json` which contains: 
-
+```json
     {
         "type" : "object",
         "extends" : {
             "$ref" : "flower.json"
         }
     }
-
+```
 The two resulting Java types generated from these schemas would be:
-
+```java
     public class Flower {
         ....
     }
-
+```
 and 
-
+```java
     public class Rose extends Flower {
         ....
     }
-
+```
 Note: the extends rule in JSON schema accepts a schema or an array of schemas - *jsonschema2pojo* only supports the single schema variant.
 
 ## $ref
@@ -381,7 +378,7 @@ Supported protocols:
 - classpath:, resource:, java: (all synonyms used to resolve schemas from the classpath)
 
 For example, to refer to another document in the same directory which will provide the definition of a 'user' object, you might create a schema like:
-
+```json
     {
        "type" : "object",
        "properties" : {
@@ -390,11 +387,11 @@ For example, to refer to another document in the same directory which will provi
           }
        }
     }
-
+```
 jsonschema2pojo expects $ref values (URIs) to be URLs. Both absolute and relative URLs are valid. You may also refer to part of a schema document using the '#' character followed by a slash or dot delimited path.
 
 Example using an absolute reference:
-
+```json
     {
         "type" : "object",
         "properties" : {
@@ -403,8 +400,9 @@ Example using an absolute reference:
             }
         }
     }
-
+```
 Example using a fragment path to reuse a schema definition:
+```json
     {
         "type" : "object",
         "properties" : {
@@ -416,8 +414,9 @@ Example using a fragment path to reuse a schema definition:
             }
         }
     }
-
+```
 Example treeNode.json using a self reference to build a tree:
+```json
     {
        "description" : "Tree node",
        "type" : "object",
@@ -430,9 +429,9 @@ Example treeNode.json using a self reference to build a tree:
           }
        }
     }
-
+```
 which produces Java code similar to:
-
+```java
     public class TreeNode {
     
        public List<TreeNode> getChildren() {...}
@@ -440,12 +439,11 @@ which produces Java code similar to:
        public void setChildren(List<TreeNode> children) {...}
     
     }
-
+```
 
 ## minimum/maximum, minItems/maxItems, minLength/maxLength, required, pattern
 
 The Maven plugin, CLI and Ant task allow JSR-303 annotations to be activated via a config argument. When activated, the following JSR-303 annotations will be generated:
-
 
 <table>
   <tr><td>**Schema rule**</td><td>**Annotation**</td></tr>
@@ -464,22 +462,24 @@ The Maven plugin, CLI and Ant task allow JSR-303 annotations to be activated via
 jsonschema2pojo supports an extension property 'javaType' that applies to schemas and allows you to specify a fully qualified name for your generated Java type. 
 
 For example, imagine a schema fooBar.json like:
+```json
     {
         "type" : "object"
     }
-
+```
 When invoking jsonschema2pojo with package argument `com.example` the generated Java type will have a fully qualified name of `com.example.FooBar`.
 
 If the javaType property is added to fooBar.json like:
+```json
     {
         "javaType" : "com.other.package.CustomTypeName",
         "type" : "object"
     }
-
+```
 Then invoking jsonschema2pojo with package argument `com.example` will result in a generated Java type with a fully qualified name of `com.other.package.CustomTypeName`.
 
 The javaType property may appear in any schema definition, not just the root schema in a schema document. For example, this file 'parent.json' invoked using package name `com.example`:
-
+```json
     {
         "type" : "object"
         "properties" : {
@@ -489,7 +489,7 @@ The javaType property may appear in any schema definition, not just the root sch
             }
         }
     }
-
+```
 will result in two generated Java types:
 - `com.example.Parent`
 - `com.other.package.CustomChildName`
