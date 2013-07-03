@@ -10,18 +10,18 @@ Many of the features listed as unsupported are marked as such because they are n
 | type (Union)| <font color="orange">Partial</font> | | |
 | [properties](Reference#properties) | <font color="green">Yes</font> | 0.1.0 | |
 | patternProperties | <font color="red">No</font> | | |
-| [additionalProperties](Reference#additionalProperties) | <font color="green">Yes</font> | 0.1.3 | |
+| [additionalProperties](Reference#additionalproperties) | <font color="green">Yes</font> | 0.1.3 | |
 | [items](Reference#items) |  <font color="green">Yes</font> | 0.1.0 | |
 | additionalItems | <font color="red">No</font> | | |
 | [required](Reference#required) | <font color="green">Yes</font> | 0.1.6 | |
 | [optional](Reference#optional) | <font color="green">Yes</font> | 0.1.0 | Deprecated |
 | dependencies | <font color="red">No</font> | | |
-| [#minimum/maximum,_minItems/maxItems,_minLength/maxLength,_require minimum, maximum] | <font color="green">Yes</font> | 0.3.2 | Via optional JSR-303 annotations |
+| [minimum, maximum](Reference#minimummaximum-minitemsmaxitems-minlengthmaxlength-required-pattern) | <font color="green">Yes</font> | 0.3.2 | Via optional JSR-303 annotations |
 | exclusiveMinimum, exclusiveMaximum | <font color="red">No</font> | | |
-| [#minimum/maximum,_minItems/maxItems,_minLength/maxLength,_require minItems, maxItems] | <font color="green">Yes</font> | 0.3.2 |  Via optional JSR-303 annotations |
-| [uniqueItems](Reference#uniqueItems) | <font color="green">Yes</font> | 0.1.0 | |
-| [#minimum/maximum,_minItems/maxItems,_minLength/maxLength,_require pattern] | <font color="green">Yes</font> | 0.3.2 | Via optional JSR-303 annotations |
-| [#minimum/maximum,_minItems/maxItems,_minLength/maxLength,_require minLength, maxLength] | <font color="green">Yes</font> | 0.3.4 | Via optional JSR-303 annotations |
+| [minItems, maxItems](Reference#minimummaximum-minitemsmaxitems-minlengthmaxlength-required-pattern) | <font color="green">Yes</font> | 0.3.2 |  Via optional JSR-303 annotations |
+| [uniqueItems](Reference#uniqueitems) | <font color="green">Yes</font> | 0.1.0 | |
+| [pattern](Reference#minimummaximum-minitemsmaxitems-minlengthmaxlength-required-pattern) | <font color="green">Yes</font> | 0.3.2 | Via optional JSR-303 annotations |
+| [minLength, maxLength](Reference#minimummaximum-minitemsmaxitems-minlengthmaxlength-required-pattern) | <font color="green">Yes</font> | 0.3.4 | Via optional JSR-303 annotations |
 | [enum](Reference#enum) | <font color="green">Yes</font> | 0.1.0 |
 | [default](Reference#default) | <font color="green">Yes</font> | 0.1.7 | |
 | [title](Reference#title) | <font color="green">Yes</font> | 0.1.6 | |
@@ -31,7 +31,7 @@ Many of the features listed as unsupported are marked as such because they are n
 | disallow | <font color="red">No</font> | | |
 | [extends](Reference#extends) | <font color="green">Yes</font> | 0.1.8 | |
 | id | <font color="red">No</font> | | |
-| [$ref](Reference#$ref) | <font color="green">Yes</font> | 0.1.6 | Supports absolute, relative, slash & dot delimited fragment paths, self-ref |
+| [$ref](Reference#ref) | <font color="green">Yes</font> | 0.1.6 | Supports absolute, relative, slash & dot delimited fragment paths, self-ref |
 | $schema | <font color="red">No</font> | | |
 
 ## properties
