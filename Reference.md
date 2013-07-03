@@ -4,36 +4,35 @@ Rules listed as not supported are generally ignored. You **can** include the uns
 
 Many of the features listed as unsupported are marked as such because they are non-structural, and have no useful part to play when generating Java types from a schema.
 
-<table>
-  <tr><td>**JSON Schema rule**</td><td>**Supported**</td><td>**Since**</td><td>**Note**</td></tr>
-  <tr><td>[type (Simple)](#type)</td><td><font color="green">Yes</font></td><td>0.1.0</td><td></td></tr>
-  <tr><td>type (Union)</td><td><font color="orange">Partial</font></td><td></td><td></td></tr>
-  <tr><td>[properties](#properties)</td><td><font color="green">Yes</font></td><td>0.1.0</td><td></td></tr>
-  <tr><td>patternProperties</td><td><font color="red">No</font></td><td></td><td></td></tr>
-  <tr><td>[additionalProperties](#additionalProperties)</td><td><font color="green">Yes</font></td><td>0.1.3</td><td></td></tr>
-  <tr><td>[items](#items)</td><td><font color="green">Yes</font></td><td>0.1.0</td><td></td></tr>
-  <tr><td>additionalItems</td><td><font color="red">No</font></td><td></td><td></td></tr>
-  <tr><td>[required](#required)</td><td><font color="green">Yes</font></td><td>0.1.6</td><td></td></tr>
-  <tr><td>[optional](#optional)</td><td><font color="green">Yes</font></td><td>0.1.0</td><td>Deprecated</td></tr>
-  <tr><td>dependencies</td><td><font color="red">No</font></td><td></td><td></td></tr>
-  <tr><td>[minimum, maximum](#minimum/maximum,_minItems/maxItems,_minLength/maxLength,_require)</td><td><font color="green">Yes</font></td><td>0.3.2</td><td>Via optional JSR-303 annotations</td></tr>
-  <tr><td>exclusiveMinimum, exclusiveMaximum</td><td><font color="red">No</font></td><td></td><td></td></tr>
-  <tr><td>[minItems, maxItems](#minimum/maximum,_minItems/maxItems,_minLength/maxLength,_require)</td><td><font color="green">Yes</font></td><td>0.3.2</td><td>Via optional JSR-303 annotations</td></tr>
-  <tr><td>[uniqueItems](#uniqueItems)</td><td><font color="green">Yes</font></td><td>0.1.0</td><td></td></tr>
-  <tr><td>[pattern](#minimum/maximum,_minItems/maxItems,_minLength/maxLength,_require)</td><td><font color="green">Yes</font></td><td>0.3.2</td><td>Via optional JSR-303 annotations</td></tr>
-  <tr><td>[minLength, maxLength](#minimum/maximum,_minItems/maxItems,_minLength/maxLength,_require)</td><td><font color="green">Yes</font></td><td>0.3.4</td><td>Via optional JSR-303 annotations</td></tr>
-  <tr><td>[enum](#enum)</td><td><font color="green">Yes</font></td><td>0.1.0</td></tr>
-  <tr><td>[default](#default)</td><td><font color="green">Yes</font></td><td>0.1.7</td><td></td></tr>
-  <tr><td>[title](#title)</td><td><font color="green">Yes</font></td><td>0.1.6</td><td></td></tr>
-  <tr><td>[description](#description)</td><td><font color="green">Yes</font></td><td>0.1.0</td></tr>
-  <tr><td>[format](#format)</td><td><font color="green">Yes</font></td><td>0.1.0</td><td></td></tr>
-  <tr><td>divisibleBy</td><td><font color="red">No</font></td><td></td><td></td></tr>
-  <tr><td>disallow</td><td><font color="red">No</font></td><td></td><td></td></tr>
-  <tr><td>[extends](#extends)</td><td><font color="green">Yes</font></td><td>0.1.8</td><td></td></tr>
-  <tr><td>id</td><td><font color="red">No</font></td><td></td><td></td></tr>
-  <tr><td>[$ref](#$ref)</td><td><font color="green">Yes</font></td><td>0.1.6</td><td>Supports absolute, relative, slash & dot delimited fragment paths, self-ref</td></tr>
-  <tr><td>$schema</td><td><font color="red">No</font></td><td></td><td></td></tr>
-</table>
+| JSON Schema rule | Supported | Since | Note |
+| ---------------- |:---------:|:-----:|------|
+| [type (Simple)](Reference#type) | <font color="green">Yes</font> | 0.1.0 | |
+| type (Union)| <font color="orange">Partial</font> | | |
+| [properties](Reference#properties) | <font color="green">Yes</font> | 0.1.0 | |
+| patternProperties | <font color="red">No</font> | | |
+| [#additionalProperties additionalProperties] | <font color="green">Yes</font> | 0.1.3 | |
+| [#items items] |  <font color="green">Yes</font> | 0.1.0 | |
+| additionalItems | <font color="red">No</font> | | |
+| [#required required] | <font color="green">Yes</font> | 0.1.6 | |
+| [#optional optional] | <font color="green">Yes</font> | 0.1.0 | Deprecated |
+| dependencies | <font color="red">No</font> | | |
+| [#minimum/maximum,_minItems/maxItems,_minLength/maxLength,_require minimum, maximum] | <font color="green">Yes</font> | 0.3.2 | Via optional JSR-303 annotations |
+| exclusiveMinimum, exclusiveMaximum | <font color="red">No</font> | | |
+| [#minimum/maximum,_minItems/maxItems,_minLength/maxLength,_require minItems, maxItems] | <font color="green">Yes</font> | 0.3.2 |  Via optional JSR-303 annotations |
+| [#uniqueItems uniqueItems] | <font color="green">Yes</font> | 0.1.0 | |
+| [#minimum/maximum,_minItems/maxItems,_minLength/maxLength,_require pattern] | <font color="green">Yes</font> | 0.3.2 | Via optional JSR-303 annotations |
+| [#minimum/maximum,_minItems/maxItems,_minLength/maxLength,_require minLength, maxLength] | <font color="green">Yes</font> | 0.3.4 | Via optional JSR-303 annotations |
+| [#enum enum] | <font color="green">Yes</font> | 0.1.0 |
+| [#default default] | <font color="green">Yes</font> | 0.1.7 | |
+| [#title title] | <font color="green">Yes</font> | 0.1.6 | |
+| [#description description] | <font color="green">Yes</font> | 0.1.0 |
+| [#format format] | <font color="green">Yes</font> | 0.1.0 | |
+| divisibleBy | <font color="red">No</font> | | |
+| disallow | <font color="red">No</font> | | |
+| [#extends extends] | <font color="green">Yes</font> | 0.1.8 | |
+| id | <font color="red">No</font> | | |
+| [#$ref $ref] | <font color="green">Yes</font> | 0.1.6 | Supports absolute, relative, slash & dot delimited fragment paths, self-ref |
+| $schema | <font color="red">No</font> | | |
 
 ## properties
 
@@ -77,19 +76,17 @@ These builder methods allow easy, one-liner construction and initialization of o
 
 When encountering the type attribute (e.g. for properties), jsonschema2pojo maps schema types as follows:
 
-
-<table>
-  <tr><td>**Schema type**</td><td>**Java type**</td></tr>
-  <tr><td>`string`</td><td>`java.lang.String`</td></tr>
-  <tr><td>`number`</td><td>`java.lang.Double`</td></tr>
-  <tr><td>`integer`</td><td>`java.lang.Integer`</td></tr>
-  <tr><td>`boolean`</td><td>`java.lang.Boolean`</td></tr>
-  <tr><td>`object`</td><td>*generated Java type*</td></tr>
-  <tr><td>`array`</td><td>`java.util.List`</td></tr>
-  <tr><td>`array` (with `"uniqueItems":true`)</td><td>`java.util.Set`</td></tr>
-  <tr><td>`null</td><td>`java.lang.Object`</td></tr>
-  <tr><td>`any`</td><td>`java.lang.Object`</td></tr>
-</table>
+| Schema type | Java type |
+| ----------- | --------- |
+| `string` | `java.lang.String` |
+| `number` | `java.lang.Double` |
+| `integer` | `java.lang.Integer` |
+| `boolean` | `java.lang.Boolean` |
+| `object` | _generated Java type_ |
+| `array` | `java.util.List` |
+| `array` (with `"uniqueItems":true`) | `java.util.Set` |
+| `null | `java.lang.Object` |
+| `any` | `java.lang.Object` |
 
 When applying the `usePrimitives` option, the primitives `double`, `integer` and `boolean` will replace the wrapper types listed above. 
 
@@ -212,11 +209,11 @@ produces a property called myArrayProperty of type `List<String>` in the generat
 
 ## required
 
-The 'required' schema rule doesn't produce a structural change in generated Java types, it simply causes the text `(Required)` to be added to the !JavaDoc for fields, getters and setters. 
+The 'required' schema rule doesn't produce a structural change in generated Java types, it simply causes the text `(Required)` to be added to the JavaDoc for fields, getters and setters. 
 
 ## optional
 
-The 'optional' schema rule doesn't produce a structural change in generated Java types, it simply causes the text `(Optional)` to be added to the !JavaDoc for fields, getters and setters. 
+The 'optional' schema rule doesn't produce a structural change in generated Java types, it simply causes the text `(Optional)` to be added to the JavaDoc for fields, getters and setters. 
 
 This schema rule is deprecated since Draft 03 of the JSON Schema specification. Rather than marking *optional* properties as *optional*, one should mark *required* properties as *required*.
 
@@ -286,28 +283,27 @@ Default values are supported for the JSON Schema properties of type `string`, `i
 
 Some example JSON Schema property definitions and their corresponding Java field declaration are shown:
 
-<table>
-  <tr><td>**JSON Schema**</td><td>**Java**</td></tr>
-  <tr><td>`myString : { "type":"string", "default":"abc"}`</td><td>`private String myString = "abc";`</td></tr>
-  <tr><td>`myInteger : { "type":"integer", "default":"100"}`</td><td>`private Integer myInteger = 100;`</td></tr>
-  <tr><td>`myNumber : { "type":"number", "default":"10.3"}`</td><td>`private Double myNumber = 10.3D;`</td></tr>
-  <tr><td>`myMillis : { "type":"string", "format":"utc-millisec", "default":"500"}`</td><td>`private Long myMillis = 500L;`</td></tr>
-  <tr><td>`myDate : { "type":"string", "format":"date-time", "default":"500"}`</td><td>`private Date myDate = new Date(500L);`</td></tr>
-  <tr><td>`myDate : { "type":"string", "format":"date-time", "default":"2011-02-24T09:25:23.112+0000"}`</td><td>`private Date myDate = new Date(1298539523112L);`</td></tr>
-  <tr><td>`myList : { "type":"array", "default":["a","b","c"]}`</td><td>`private List<String> myList = new ArrayList<String>(Arrays.asList("a","b","c"));`</td></tr>
-</table>
+| *JSON Schema* | *Java*  |
+| ------------- | ------- |
+| `myString : { "type":"string", "default":"abc"}` | `private String myString = "abc";` |
+| `myInteger : { "type":"integer", "default":"100"}` | `private Integer myInteger = 100;` |
+| `myNumber : { "type":"number", "default":"10.3"}` | `private Double myNumber = 10.3D;` |
+| `myMillis : { "type":"string", "format":"utc-millisec", "default":"500"}` | `private Long myMillis = 500L;` |
+| `myDate : { "type":"string", "format":"date-time", "default":"500"}` | `private Date myDate = new Date(500L);` |
+| `myDate : { "type":"string", "format":"date-time", "default":"2011-02-24T09:25:23.112+0000"}` | `private Date myDate = new Date(1298539523112L);` |
+| `myList : { "type":"array", "default":["a","b","c"]}` | `private List<String> myList = new ArrayList<String>(Arrays.asList("a","b","c"));` |
 
 As the above table shows, dates can be given a default using either a number of millis since epoch or a date string (ISO 8601 or RFC 1123). In either case, the date will be initialized using a millisecond value in the generated Java type.
 
 ## title
 
-The 'title' rule appearing in a JSON Schema causes the given title text to be added to the !JavaDoc for a property. The title text will appear in !JavaDoc comments of the field, getter and setter.
+The 'title' rule appearing in a JSON Schema causes the given title text to be added to the JavaDoc for a property. The title text will appear in JavaDoc comments of the field, getter and setter.
 
 title text always appears before description text.
 
 ## description
 
-The description rule appearing in a JSON Schema causes the given description text to be added to the !JavaDoc for a property. The description text will appear in !JavaDoc comments of the field, getter and setter.
+The description rule appearing in a JSON Schema causes the given description text to be added to the JavaDoc for a property. The description text will appear in JavaDoc comments of the field, getter and setter.
 
 description text always appears after title text.
 
@@ -318,21 +314,23 @@ Using the format rule for a property can influence the Java type chosen to repre
 For example, when I define a JSON property in my schema of type `string`, if I also attach the rule `"format" : "uri"` to that property (because my `string` is actually a URI) then my corresponding Java property will now have the type `java.net.URI` instead of `java.lang.String`.
 
 How *jsonschema2pojo* maps format values to Java types:
-|| **Format value** || **Java type** ||
-|| `"date-time"` || `java.util.Date` ||
-|| `"date"` || `String` ||
-|| `"time"` || `String` ||
-|| `"utc-millisec"` || `long` ||
-|| `"regex"` || `java.util.regex.Pattern` ||
-|| `"color"` || `String` ||
-|| `"style"` || `String` ||
-|| `"phone"` || `String` ||
-|| `"uri"` || `java.net.URI` ||
-|| `"email"` || `String` ||
-|| `"ip-address"` || `String` ||
-|| `"ipv6"` || `String` ||
-|| `"host-name"` || `String` ||
-|| anything else (unrecognised format) || type is unchanged ||
+
+| Format value     | Java type        |
+| ---------------- | ---------------- |
+| `"date-time"`    | `java.util.Date` |
+| `"date"`         | `String`         |
+| `"time"`         | `String`         |
+| `"utc-millisec"` | `long`           |
+| `"regex"`        | `java.util.regex.Pattern` |
+| `"color"`        | `String`         |
+| `"style"`        | `String`         |
+| `"phone"`        | `String`         |
+| `"uri"`          | `java.net.URI`   |
+| `"email"`        | `String`         |
+| `"ip-address"`   | `String`         |
+| `"ipv6"`         | `String`         |
+| `"host-name"`    | `String`         |
+| anything else (unrecognised format) | type is unchanged |
 
 ## extends
 
@@ -445,15 +443,14 @@ which produces Java code similar to:
 
 The Maven plugin, CLI and Ant task allow JSR-303 annotations to be activated via a config argument. When activated, the following JSR-303 annotations will be generated:
 
-<table>
-  <tr><td>**Schema rule**</td><td>**Annotation**</td></tr>
-  <tr><td>maximum</td><td>`@DecimalMax`</td></tr>
-  <tr><td>minimum</td><td>`@DecimalMin`</td></tr>
-  <tr><td>minItems,maxItems</td><td>`@Size`</td></tr>
-  <tr><td>minLength,maxLength</td><td>`@Size`</td></tr>
-  <tr><td>pattern</td><td>`@Pattern`</td></tr>
-  <tr><td>required</td><td>`@NotNull`</td></tr>
-</table>
+| Schema rule         | Annotation    |
+| ------------------- | ------------- |
+| maximum             | `@DecimalMax` |
+| minimum             | `@DecimalMin` |
+| minItems,maxItems   | `@Size`       |
+| minLength,maxLength | `@Size`       |
+| pattern             | `@Pattern`    |
+| required            | `@NotNull`    |
 
 # Extensions
 
