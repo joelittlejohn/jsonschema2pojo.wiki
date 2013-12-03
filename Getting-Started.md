@@ -65,7 +65,7 @@ Finally, on running `mvn package` you'll see a newly generated file `target/java
 
 If you're not using Maven or you simply prefer to generate types using the command line interface to jsonschema2pojo, start by downloading the latest release from:
 
-http://code.google.com/p/jsonschema2pojo/downloads
+https://github.com/joelittlejohn/jsonschema2pojo/releases
 
 Extract the release, you should see some jsonschema2pojo jar files, a lib folder and two scripts (bash and bat).
 
