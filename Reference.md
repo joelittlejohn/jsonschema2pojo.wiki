@@ -6,7 +6,7 @@ Many of the features listed as unsupported are marked as such because they are n
 
 | JSON Schema rule | Supported | Since | Note |
 | ---------------- |:---------:|:-----:|------|
-| [type (Simple)](Reference#type) | <font color="green">Yes</font> | 0.1.0 | |
+| [type (Simple)](Reference#wiki-type) | <font color="green">Yes</font> | 0.1.0 | |
 | type (Union)| <font color="orange">Partial</font> | | |
 | [properties](Reference#properties) | <font color="green">Yes</font> | 0.1.0 | |
 | patternProperties | <font color="red">No</font> | | |
