@@ -8,30 +8,30 @@ Many of the features listed as unsupported are marked as such because they are n
 | ---------------- |:---------:|:-----:|------|
 | [type (Simple)](Reference#wiki-type) | <font color="green">Yes</font> | 0.1.0 | |
 | type (Union)| <font color="orange">Partial</font> | | |
-| [properties](Reference#properties) | <font color="green">Yes</font> | 0.1.0 | |
+| [properties](Reference#wiki-properties) | <font color="green">Yes</font> | 0.1.0 | |
 | patternProperties | <font color="red">No</font> | | |
-| [additionalProperties](Reference#additionalproperties) | <font color="green">Yes</font> | 0.1.3 | |
-| [items](Reference#items) |  <font color="green">Yes</font> | 0.1.0 | |
+| [additionalProperties](Reference#wiki-additionalproperties) | <font color="green">Yes</font> | 0.1.3 | |
+| [items](Reference#wiki-items) |  <font color="green">Yes</font> | 0.1.0 | |
 | additionalItems | <font color="red">No</font> | | |
-| [required](Reference#required) | <font color="green">Yes</font> | 0.1.6 | |
-| [optional](Reference#optional) | <font color="green">Yes</font> | 0.1.0 | Deprecated |
+| [required](Reference#wiki-required) | <font color="green">Yes</font> | 0.1.6 | |
+| [optional](Reference#wiki-optional) | <font color="green">Yes</font> | 0.1.0 | Deprecated |
 | dependencies | <font color="red">No</font> | | |
-| [minimum, maximum](Reference#minimummaximum-minitemsmaxitems-minlengthmaxlength-required-pattern) | <font color="green">Yes</font> | 0.3.2 | Via optional JSR-303 annotations |
+| [minimum, maximum](Reference#wiki-minimummaximum-minitemsmaxitems-minlengthmaxlength-required-pattern) | <font color="green">Yes</font> | 0.3.2 | Via optional JSR-303 annotations |
 | exclusiveMinimum, exclusiveMaximum | <font color="red">No</font> | | |
-| [minItems, maxItems](Reference#minimummaximum-minitemsmaxitems-minlengthmaxlength-required-pattern) | <font color="green">Yes</font> | 0.3.2 |  Via optional JSR-303 annotations |
-| [uniqueItems](Reference#uniqueitems) | <font color="green">Yes</font> | 0.1.0 | |
-| [pattern](Reference#minimummaximum-minitemsmaxitems-minlengthmaxlength-required-pattern) | <font color="green">Yes</font> | 0.3.2 | Via optional JSR-303 annotations |
-| [minLength, maxLength](Reference#minimummaximum-minitemsmaxitems-minlengthmaxlength-required-pattern) | <font color="green">Yes</font> | 0.3.4 | Via optional JSR-303 annotations |
-| [enum](Reference#enum) | <font color="green">Yes</font> | 0.1.0 |
-| [default](Reference#default) | <font color="green">Yes</font> | 0.1.7 | |
-| [title](Reference#title) | <font color="green">Yes</font> | 0.1.6 | |
-| [description](Reference#description) | <font color="green">Yes</font> | 0.1.0 |
-| [format](Reference#format) | <font color="green">Yes</font> | 0.1.0 | |
+| [minItems, maxItems](Reference#wiki-minimummaximum-minitemsmaxitems-minlengthmaxlength-required-pattern) | <font color="green">Yes</font> | 0.3.2 |  Via optional JSR-303 annotations |
+| [uniqueItems](Reference#wiki-uniqueitems) | <font color="green">Yes</font> | 0.1.0 | |
+| [pattern](Reference#wiki-minimummaximum-minitemsmaxitems-minlengthmaxlength-required-pattern) | <font color="green">Yes</font> | 0.3.2 | Via optional JSR-303 annotations |
+| [minLength, maxLength](Reference#wiki-minimummaximum-minitemsmaxitems-minlengthmaxlength-required-pattern) | <font color="green">Yes</font> | 0.3.4 | Via optional JSR-303 annotations |
+| [enum](Reference#wiki-enum) | <font color="green">Yes</font> | 0.1.0 |
+| [default](Reference#wiki-default) | <font color="green">Yes</font> | 0.1.7 | |
+| [title](Reference#wiki-title) | <font color="green">Yes</font> | 0.1.6 | |
+| [description](Reference#wiki-description) | <font color="green">Yes</font> | 0.1.0 |
+| [format](Reference#wiki-format) | <font color="green">Yes</font> | 0.1.0 | |
 | divisibleBy | <font color="red">No</font> | | |
 | disallow | <font color="red">No</font> | | |
-| [extends](Reference#extends) | <font color="green">Yes</font> | 0.1.8 | |
+| [extends](Reference#wiki-extends) | <font color="green">Yes</font> | 0.1.8 | |
 | id | <font color="red">No</font> | | |
-| [$ref](Reference#ref) | <font color="green">Yes</font> | 0.1.6 | Supports absolute, relative, slash & dot delimited fragment paths, self-ref |
+| [$ref](Reference#wiki-ref) | <font color="green">Yes</font> | 0.1.6 | Supports absolute, relative, slash & dot delimited fragment paths, self-ref |
 | $schema | <font color="red">No</font> | | |
 
 ## properties
