@@ -510,4 +510,5 @@ then the result will be a class defined like:
 ```java
 public class FooBar implements Serializable, Cloneable
 {
+...
 ```
