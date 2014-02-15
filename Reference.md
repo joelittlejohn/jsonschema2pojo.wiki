@@ -7,7 +7,7 @@ The below table covers support for core JSON Schema rules, jsonschema2pojo also 
 | JSON Schema rule | Supported | Since | Note |
 | ---------------- |:---------:|:-----:|------|
 | [type (Simple)](Reference#wiki-type) | <font color="green">Yes</font> | 0.1.0 | |
-| type (Union)| <font color="orange">Partial</font> | | |
+| type (Union)| <font color="red">No</font> | | |
 | [properties](Reference#wiki-properties) | <font color="green">Yes</font> | 0.1.0 | |
 | patternProperties | <font color="red">No</font> | | |
 | [additionalProperties](Reference#wiki-additionalproperties) | <font color="green">Yes</font> | 0.1.3 | |
