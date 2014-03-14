@@ -133,6 +133,7 @@ If you're not using Maven, you'll need to gather some further dependencies:
 
 Now you're ready to use the jsonschema2pojo schema mapper in your code:
 
+[//]: # (BEGIN EXAMPLE)
 ```java
     JCodeModel codeModel = new JCodeModel();
     
@@ -142,3 +143,4 @@ Now you're ready to use the jsonschema2pojo schema mapper in your code:
     
     codeModel.build(new File("output"));
 ```
+[//]: # (END EXAMPLE)
