@@ -135,12 +135,14 @@ Now you're ready to use the jsonschema2pojo schema mapper in your code:
 
 [//]: # (BEGIN EXAMPLE)
 ```java
-    JCodeModel codeModel = new JCodeModel();
-    
-    URL source = new URL("file:///path/to/my/schema.json");
-    
-    new SchemaMapper().generate(codeModel, "ClassName", "com.example", source);
-    
-    codeModel.build(new File("output"));
+
+JCodeModel codeModel = new JCodeModel();
+
+URL source = new URL("file:///path/to/my/schema.json");
+
+new SchemaMapper().generate(codeModel, "ClassName", "com.example", source);
+
+codeModel.build(new File("output"));
+
 ```
 [//]: # (END EXAMPLE)
