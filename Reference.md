@@ -2,7 +2,7 @@
 
 Rules listed as not supported are generally ignored. You **can** include the unsupported rules in your JSON schema, they will simply have no effect on the generated Java types. Many of the features listed as unsupported are marked as such because they are non-structural, and have no useful part to play when generating Java types from a schema.
 
-The below table covers support for core JSON Schema rules, jsonschema2pojo also supports some [extension rules](Reference#Extensions) that can customize generated types.
+The below table covers support for core JSON Schema rules, jsonschema2pojo also supports some [extension rules](Reference#wiki-Extensions) that can customize generated types.
 
 | JSON Schema rule | Supported | Since | Note |
 | ---------------- |:---------:|:-----:|------|
