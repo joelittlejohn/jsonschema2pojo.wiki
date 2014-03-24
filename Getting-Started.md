@@ -12,7 +12,7 @@ http://www.json-schema.org/address
 
 ## The Maven plugin
 
-The Maven plugin provides a [generate](http://wiki.jsonschema2pojo.googlecode.com/git/site/0.4.1/generate-mojo.html) goal that attaches to the `generate-sources` phase by default. 
+The Maven plugin provides a [generate](http://joelittlejohn.github.io/jsonschema2pojo/site/0.4.1/generate-mojo.html) goal that attaches to the `generate-sources` phase by default. 
 
 For a quick example, place the [address schema](http://www.json-schema.org/address) into `src/main/resources/schema` and edit your pom.xml to include the following in the `<build>` section:
 ```xml
