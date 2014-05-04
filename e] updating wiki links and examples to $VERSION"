@@ -1,0 +1,50 @@
+[1mdiff --git a/Getting-Started.md b/Getting-Started.md[m
+[1mindex c491a3f..55b173f 100644[m
+[1m--- a/Getting-Started.md[m
+[1m+++ b/Getting-Started.md[m
+[36m@@ -12,7 +12,7 @@[m [mhttp://www.json-schema.org/address[m
+ [m
+ ## The Maven plugin[m
+ [m
+[31m-The Maven plugin provides a [generate](http://joelittlejohn.github.io/jsonschema2pojo/site/0.4.1/generate-mojo.html) goal that attaches to the `generate-sources` phase by default. [m
+[32m+[m[32mThe Maven plugin provides a [generate](http://joelittlejohn.github.io/jsonschema2pojo/site/0.4.2/generate-mojo.html) goal that attaches to the `generate-sources` phase by default.[m[41m [m
+ [m
+ For a quick example, place the [address schema](http://www.json-schema.org/address) into `src/main/resources/schema` and edit your pom.xml to include the following in the `<build>` section:[m
+ ```xml[m
+[36m@@ -20,7 +20,7 @@[m [mFor a quick example, place the [address schema](http://www.json-schema.org/addre[m
+             <plugin>[m
+                 <groupId>org.jsonschema2pojo</groupId>[m
+                 <artifactId>jsonschema2pojo-maven-plugin</artifactId>[m
+[31m-                <version>0.4.1</version>[m
+[32m+[m[32m                <version>0.4.2</version>[m
+                 <configuration>[m
+                     <sourceDirectory>${basedir}/src/main/resources/schema</sourceDirectory>[m
+                     <targetPackage>com.example.types</targetPackage>[m
+[36m@@ -81,9 +81,9 @@[m [mFor the full usage details, use the `--help` option:[m
+ [m
+ To invoke the *jsonschema2pojo* Ant task, you'll need to download the latest task itself, and some dependencies:[m
+ [m
+[31m-- [jsonschema2pojo Ant task 0.4.1](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-ant/0.4.1/jsonschema2pojo-ant-0.4.1.jar)[m
+[31m-- [jsonschema2pojo CLI 0.4.1](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-cli/0.4.1/jsonschema2pojo-cli-0.4.1.jar)[m
+[31m-- [jsonschema2pojo Core 0.4.1](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-core/0.4.1/jsonschema2pojo-core-0.4.1.jar)[m
+[32m+[m[32m- [jsonschema2pojo Ant task 0.4.2](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-ant/0.4.2/jsonschema2pojo-ant-0.4.2.jar)[m
+[32m+[m[32m- [jsonschema2pojo CLI 0.4.2](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-cli/0.4.2/jsonschema2pojo-cli-0.4.2.jar)[m
+[32m+[m[32m- [jsonschema2pojo Core 0.4.2](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-core/0.4.2/jsonschema2pojo-core-0.4.2.jar)[m
+ - [CodeModel 2.4.1](http://repo1.maven.org/maven2/com/sun/codemodel/codemodel/2.4.1/codemodel-2.4.1.jar)[m
+ - [Commons Lang 2.4](http://repo1.maven.org/maven2/commons-lang/commons-lang/2.4/commons-lang-2.4.jar)[m
+ - [Jackson Core 2.0.0](http://repo2.maven.org/maven2/com/fasterxml/jackson/core/jackson-core/2.0.0/jackson-core-2.0.0.jar)[m
+[36m@@ -116,12 +116,12 @@[m [mNow simply add a the `taskdef` task to your `build.xml` to make the jsonschema2p[m
+ [m
+ ## Using jsonschema2pojo within your Java project (embedded)[m
+ [m
+[31m-To use the jsonschema2pojo API directly from a Java application you'll need to add the `jsonschema2pojo-core` jar to your build path. You can obtain this by [downloading the latest jar](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-core/0.4.1/jsonschema2pojo-core-0.4.1.jar) or by adding the following dependency to your Maven project:[m
+[32m+[m[32mTo use the jsonschema2pojo API directly from a Java application you'll need to add the `jsonschema2pojo-core` jar to your build path. You can obtain this by [downloading the latest jar](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-core/0.4.2/jsonschema2pojo-core-0.4.2.jar) or by adding the following dependency to your Maven project:[m
+ ```xml[m
+         <dependency>[m
+             <groupId>org.jsonschema2pojo</groupId>[m
+             <artifactId>jsonschema2pojo-core</artifactId>[m
+[31m-            <version>0.4.1</version>[m
+[32m+[m[32m            <version>0.4.2</version>[m
+         </dependency>[m
+ ```[m
+ If you're not using Maven, you'll need to gather some further dependencies:[m
