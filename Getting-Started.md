@@ -1,4 +1,4 @@
-There are currently **four** ways to use jsonschema2pojo:
+There are currently **five** ways to use jsonschema2pojo:
 
 1. **as a maven plugin** using *[jsonschema2pojo-maven-plugin](Getting-Started#the-maven-plugin)*
 1. **via the command line** using *[jsonschema2pojo-cli](Getting-Started#the-command-line-interface)*
