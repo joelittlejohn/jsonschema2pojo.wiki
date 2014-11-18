@@ -1,4 +1,6 @@
-## 1. Use a feature branch, they make pull requests easier
+## 1. Use a feature branch
+
+Feature branches make pull requests easier, as GitHub will keep your pull request up-to-date as your branch changes. If you need to rebase to fix some things after creating your pull request, or if you end up having multiple pull requests open at the same time, having a pull request associated with a branch instead of `master` will make your life easier.
 
 ## 2. Run the test suite
 
