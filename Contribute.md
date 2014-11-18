@@ -14,4 +14,4 @@ When contributing, you may often find unit tests (and TDD) helpful and you're fr
 
 ## 3. Rebase and keep a clean log
 
-Rebase your commits into logical chunks, without errors. Force-push to your feature branch after you have rebased.
+Rebase against master often. Rebase your commits into logical chunks, without errors (the fewer commits for your pull request, the better). Force-push to your feature branch after you have rebased.
