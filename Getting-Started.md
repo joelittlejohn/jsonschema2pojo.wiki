@@ -46,7 +46,7 @@ The generated types target Java 6, so if you haven't already then you'll need to
             </configuration>
         </plugin>
 ```
-At present the generated types depend on Commons Lang for `equals`, `hashCode` and `toString`. Some schema constructs will also cause parser hints in the form of Jackson annotaions. To compile your generated types, you'll need to make the necessary additions to your `<dependencies>`:
+At present the generated types depend on Commons Lang for `equals`, `hashCode` and `toString`. Some schema constructs will also cause parser hints in the form of Jackson annotations. To compile your generated types, you'll need to make the necessary additions to your `<dependencies>`:
 ```xml
         <dependency>
             <groupId>commons-lang</groupId>
