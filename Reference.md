@@ -330,6 +330,7 @@ How *jsonschema2pojo* maps format values to Java types:
 | `"ip-address"`   | `String`         |
 | `"ipv6"`         | `String`         |
 | `"host-name"`    | `String`         |
+| `"uuid"`         | `java.util.UUID` |
 | anything else (unrecognised format) | type is unchanged |
 
 ## extends
