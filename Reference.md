@@ -527,3 +527,30 @@ public class FooBar implements Serializable, Cloneable
 {
 ...
 ```
+
+## javaJsonView
+
+Any schema may include a `javaJsonView` property, the value of the property is a fully qualified class name.  The property causes a @JsonView annotation to be added to the member with the given class for a value.  This only works for Jackson-based annotators.  It is supported for v1 and v2 Jackson.  See [Jackson Annotations](https://github.com/FasterXML/jackson-annotations/wiki/Jackson-Annotations).
+
+If javaJsonView is added to fooBar.json schema as follows:
+```json
+{
+  "type": "object",
+  "properties": {
+     "internalStatus": {
+         "javaJsonView": "com.example.views.Internal",
+         "type": "string"
+     }
+  }
+}
+```
+
+Then the resulting FooBar.java will have:
+```java
+import com.example.views.Internal;
+
+public class FooBar {
+    @JsonView(Internal.class)
+    private String internalStatus;
+}
+```
