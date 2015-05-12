@@ -77,6 +77,7 @@ For the full usage details, use the `--help` option:
 
 `jsonschema2pojo --help`
 
+`./jsonschema2pojo --generate-constructors --annotation-style NONE --source-type JSON --source ExampleJson.json --target java-code`
 ## The Ant task
 
 To invoke the *jsonschema2pojo* Ant task, you'll need to download the latest task itself, and some dependencies:
