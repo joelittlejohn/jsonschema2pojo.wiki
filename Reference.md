@@ -405,10 +405,10 @@ Example using a fragment path to reuse a schema definition:
     {
         "type" : "object",
         "properties" : {
-            "child1" {
+            "child1" : {
                 "type" : "string"
             },
-            "child2" {
+            "child2" : {
                "$ref" : "#/properties/child1"
             }
         }
