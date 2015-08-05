@@ -479,7 +479,7 @@ Then invoking jsonschema2pojo with package argument `com.example` will result in
 The javaType property may appear in any schema definition, not just the root schema in a schema document. For example, this file 'parent.json' invoked using package name `com.example`:
 ```json
     {
-        "type" : "object"
+        "type" : "object",
         "properties" : {
             "myProperty" : {
                 "javaType" : "com.other.package.CustomChildName",
@@ -498,7 +498,7 @@ When referencing existing classes, it's also possible to supply generic type arg
 
 ```json
     {
-        "type" : "object"
+        "type" : "object",
         "properties" : {
             "myProperty" : {
                 "javaType" : "java.util.Map<String,Integer>",
