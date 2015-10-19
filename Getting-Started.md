@@ -63,7 +63,7 @@ Finally, on running `mvn package` you'll see a newly generated file `target/java
 
 ## The command line interface
 
-If you're not using Maven or you simply prefer to generate types using the command line interface to jsonschema2pojo, start by downloading the latest release from:
+If you're using OSX and brew, try `brew install jsonschema2pojo`. If not, then start by downloading the latest release from:
 
 https://github.com/joelittlejohn/jsonschema2pojo/releases
 
