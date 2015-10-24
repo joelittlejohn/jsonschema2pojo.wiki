@@ -140,7 +140,15 @@ JCodeModel codeModel = new JCodeModel();
 
 URL source = new URL("file:///path/to/my/schema.json");
 
-new SchemaMapper().generate(codeModel, "ClassName", "com.example", source);
+GenerationConfig config = new DefaultGenerationConfig() {
+@Override
+public boolean isGenerateBuilders() { // set config option by overriding method
+return true;
+}
+};
+
+SchemaMapper mapper = new SchemaMapper(new RuleFactory(config, new Jackson2Annotator(), new SchemaStore()), new SchemaGenerator());
+mapper.generate(codeModel, "ClassName", "com.example", source);
 
 codeModel.build(new File("output"));
 
