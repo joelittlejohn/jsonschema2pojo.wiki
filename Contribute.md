@@ -1,6 +1,6 @@
 ## 1. Use a feature branch
 
-Feature branches make pull requests easier, as GitHub will keep your pull request up-to-date as your branch changes. If you need to rebase to fix some things after creating your pull request, or if you end up having multiple pull requests open at the same time, **having a pull request associated with a branch instead of `master` will make your life easier**.
+Feature branches make pull requests easier, as GitHub will keep your pull request up-to-date when the feature branch changes. If you need to rebase to fix some things after creating your pull request, or if you end up having multiple pull requests open at the same time, **having a pull request associated with a branch instead of `master` will make your job easier**.
 
 ## 2. Run the test suite
 
@@ -10,7 +10,7 @@ To compile, unit test, package, and run the integration test suite (the typical 
 
 `mvn clean verify`
 
-When contributing, you may often find unit tests (and TDD) helpful and you're free (and encouraged) to add unit tests. **If you're adding/amending code generation features then integration tests (*end-to-end* tests that use an example schema to generate and compile Java code) are essential**.
+When contributing, you may often find unit tests (and TDD) helpful and you're free to add unit tests. **If you're adding/amending code generation features then integration tests (*end-to-end* tests that use an example schema to generate and compile Java code) are essential**.
 
 ## 3. Rebase and keep a clean log
 
