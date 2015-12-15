@@ -6,7 +6,7 @@ __NOTE:__ `not` is not considered in this proposal.  Suggestions on how to handl
 
 # Schema Rewriting
 
-Since `allOf` and `anyOf` deal in the composition of types, they could be handled by rewriting the types containing them, so that they no longer appear in the schema.  Once this is done, the existing rules for type generation could be employed.  The rules here are specified loosely, since some schema combinations could lead to combinatoric type problems.  For instance, an `allOf` containing several `oneOf`s could result in a cross product type operation happening.  See the Problematic Schemas section for examples. 
+Since `allOf` and `anyOf` deal in the composition of types, they could be handled by rewriting the types containing them, so that they no longer appear in the schema.  Once this is done, the existing rules for type generation could be employed.  The rules here are specified loosely, since some schema combinations could lead to problems that are combinatoric in nature.  For instance, an `allOf` containing several `oneOf`s could result in a cross product operation happening.  See the [Problematic Schemas](#problematic-schemas) section for examples. 
 
 ## `allOf` Rules
 
