@@ -80,35 +80,59 @@ Schemas where 'anyOf' has nested schemas with co-prime cycle lengths could produ
     "a": {
       "type": "object",
       "properties": {
-        "child": { "ref": "#/definitions/c"}
+        "child": { "ref": "#/definitions/c" },
+        "a": { "type": "string" }
       }
     },
     "b": {
       "type": "object",
       "properties": {
-        "child": { "ref": "#/definitions/d"}
+        "child": { "ref": "#/definitions/d" },
+        "b": { "type": "string" }
       }
     },
     "c": {
       "type": "object",
       "properties": {
-        "child": { "ref": "#/definitions/a"}
+        "child": { "ref": "#/definitions/a" },
+        "c": { "type": "string" }
       }
     },
     "d": {
       "type": "object",
       "properties": {
-        "child": { "ref": "#/definitions/e"}
+        "child": { "ref": "#/definitions/e" },
+        "d": { "type": "string" }
       }
     },
     "e": {
       "type": "object",
       "properties": {
-        "child": { "ref": "#/definitions/b"}
+        "child": { "ref": "#/definitions/b" },
+        "e": { "type": "string" }
       }
     }
   }
 }
 ```
 
-Currently, I do not know the best way to resolve this elegantly.  Fully collapsing types involved in cycles may be the best option.
+Currently, I do not know the best way to resolve this elegantly.  Fully collapsing types involved in cycles may be the best option.  That would result in this being the rewritten form of this schema.
+
+```
+{
+  "type": "object",
+  "properties": {
+    "child": {
+      "type": "object",
+      "properties": {
+        "child": { "ref": "#/properties/child" },
+        "a": { "type": "string" },
+        "b": { "type": "string" },
+        "c": { "type": "string" },
+        "d": { "type": "string" },
+        "e": { "type": "string" }
+      }
+    }
+  }
+}
+```
