@@ -10,31 +10,31 @@ Since `allOf` and `anyOf` deal in the composition of types, they could be handle
 
 ## `allOf` Rules
 
-- 'description`: the union of the `description` properties, joined with ` and `.
-- 'javaInterfaces': the intersection of the input `javaInterface` array.
-- 'extends': the intersection of the input `extends` properties.  This should consider the most specific common superclasses.  
-- 'properties': the union of the properties.
-- 'required':
+- `description`: the union of the `description` properties, joined with ` and `.
+- `javaInterfaces`: the intersection of the input `javaInterface` array.
+- `extends`: the intersection of the input `extends` properties.  This should consider the most specific common superclasses.  
+- `properties`: the union of the properties.
+- `required`:
   - for booleans, the logical or of the 'required' properties.
   - for arrays, the union of the 'required' arrays.
-- 'type': the common type or `null` if the types differ.
+- `type`: the common type or `null` if the types differ.
 
 ## `anyOf` Rules
 
-- 'description`: the union of the `description` properties, joined with ` or `
-- 'javaInterfaces': the union of the input `javaInterface` arrays.
-- 'extends': the intersection of the input `extends` properties.  This should consider superclasses.  
-- 'properties': the union of the properties.
-- 'required':
+- `description`: the union of the `description` properties, joined with ` or `
+- `javaInterfaces`: the union of the input `javaInterface` arrays.
+- `extends`: the intersection of the input `extends` properties.  This should consider superclasses.  
+- `properties`: the union of the properties.
+- `required`:
   - for booleans, the logical and of the 'required' properties.
   - for arrays, the intersection of the 'required' arrays.
-- 'type': the common type or the schema becomes a `oneOf` with values for each type.
+- `type`: the common type or the schema becomes a `oneOf` with values for each type.
 
 ## Problematic Schemas
 
 ### Cross Products Along the Breadth
 
-Schemas with 'oneOf' nested in 'allOf' could produce a large number of types, if the implementation attempts to produce a type for every possible valid combination.
+Schemas with `oneOf` nested in `allOf` could produce a large number of types, if the implementation attempts to produce a type for every possible valid combination.
 
 ```
 {
@@ -53,17 +53,17 @@ Schemas with 'oneOf' nested in 'allOf' could produce a large number of types, if
 }
 ```
 
-To avoid this, `oneOf`s should be treated with these rules when found in 'allOf':
+To avoid this, `oneOf`s should be treated with these rules when found in `allOf`:
 
 - the result of operations on `oneOf` nested in an `allOf` will result in one `oneOf` being created, with one nested schema for each `type` found in all the sub schemas.
 - common 'type' schemas are merged using the rules of `anyOf`
 - if the oneOf contains only one schema, it is collapsed
 
-These rules result in at most one type being created (for `"type": "object") and only a handful of existing type possibilities.
+These rules result in at most one type being created (for `"type": "object"`) and only a handful of existing type possibilities.
 
 ### Cross Products Along the Depth
 
-Schemas where 'anyOf' has nested schemas with co-prime cycle lengths could produce a large number of types, if the implementation attempts to produce every unique hierarchy level.
+Schemas where `anyOf` has nested schemas with co-prime cycle lengths could produce a large number of types, if the implementation attempts to produce every unique hierarchy level.
 
 ```
 {
