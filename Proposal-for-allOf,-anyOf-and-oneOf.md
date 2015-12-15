@@ -29,3 +29,34 @@ Since `allOf` and `anyOf` deal in the composition of types, they could be handle
   - for booleans, the logical and of the 'required' properties.
   - for arrays, the intersection of the 'required' arrays.
 - 'type': the common type or the schema becomes a `oneOf` with values for each type.
+
+## Problematic Schemas
+
+### Cross Products
+
+Schemas like the following could produce a large number of types, if the implementation attempts to produce a type for every possible valid combination.
+
+```
+{
+  "allOf": [
+    {
+      "oneOf": [
+        { "ref": "a.json" },
+        { "ref": "b.json" }
+      ],
+      "oneOf": [
+        { "ref": "c.json" },
+        { "ref": "d.json" }
+      ]
+    }
+  ]
+}
+```
+
+To avoid this, `oneOf`s should be treated with these rules:
+
+- the result of operations on `oneOf` nested in an `allOf` will result in one `oneOf` being created, with one nested schema for each `type` found in all the sub schemas.
+- common 'type' schemas are merged using the rules of `anyOf`
+- if the oneOf contains only one schema, it is collapsed
+
+These rules result in at most one type being created (for `"type": "object") and only a handful of existing type possibilities.
