@@ -32,9 +32,9 @@ Since `allOf` and `anyOf` deal in the composition of types, they could be handle
 
 ## Problematic Schemas
 
-### Cross Products
+### Cross Products Along the Breadth
 
-Schemas like the following could produce a large number of types, if the implementation attempts to produce a type for every possible valid combination.
+Schemas with 'oneOf' nested in 'allOf' could produce a large number of types, if the implementation attempts to produce a type for every possible valid combination.
 
 ```
 {
@@ -53,10 +53,62 @@ Schemas like the following could produce a large number of types, if the impleme
 }
 ```
 
-To avoid this, `oneOf`s should be treated with these rules:
+To avoid this, `oneOf`s should be treated with these rules when found in 'allOf':
 
 - the result of operations on `oneOf` nested in an `allOf` will result in one `oneOf` being created, with one nested schema for each `type` found in all the sub schemas.
 - common 'type' schemas are merged using the rules of `anyOf`
 - if the oneOf contains only one schema, it is collapsed
 
 These rules result in at most one type being created (for `"type": "object") and only a handful of existing type possibilities.
+
+### Cross Products Along the Depth
+
+Schemas where 'anyOf' has nested schemas with co-prime cycle lengths could produce a large number of types, if the implementation attempts to produce every unique hierarchy level.
+
+```
+{
+  "type": "object",
+  "properties": {
+    "child": {
+      "anyOf": [
+        { "ref": "#/definitions/a" },
+        { "ref": "#/definitions/b" }
+      ]
+    }
+  },
+  "definitions": {
+    "a": {
+      "type": "object",
+      "properties": {
+        "child": { "ref": "#/definitions/c"}
+      }
+    },
+    "b": {
+      "type": "object",
+      "properties": {
+        "child": { "ref": "#/definitions/d"}
+      }
+    },
+    "c": {
+      "type": "object",
+      "properties": {
+        "child": { "ref": "#/definitions/a"}
+      }
+    },
+    "d": {
+      "type": "object",
+      "properties": {
+        "child": { "ref": "#/definitions/e"}
+      }
+    },
+    "e": {
+      "type": "object",
+      "properties": {
+        "child": { "ref": "#/definitions/b"}
+      }
+    }
+  }
+}
+```
+
+Currently, I do not know the best way to resolve this elegantly.  Fully collapsing types involved in cycles may be the best option.
