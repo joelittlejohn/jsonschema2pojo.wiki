@@ -59,7 +59,7 @@ To avoid this, `oneOf`s should be treated with these rules when found in `allOf`
 - common 'type' schemas are merged using the rules of `anyOf`
 - if the oneOf contains only one schema, it is collapsed
 
-These rules result in at most one type being created (for `"type": "object"`) and only a handful of existing type possibilities.
+These rules result in at most one type being created (for `{ "type": "object" }`).  All other types involved will come from the existing set of types (Integer, String, etc.)
 
 ### Cross Products Along the Depth
 
@@ -136,3 +136,30 @@ Currently, I do not know the best way to resolve this elegantly.  Fully collapsi
   }
 }
 ```
+
+## Deserializing Types
+
+Custom deserialization will be required to handle `oneOf`, since properties can only specify one type.  To accomplish this, the needed deserialization code will be statically generated in the generated types.
+
+### Supporting Jackson1 and Jackson2
+
+Using a combination of `@ JsonProperty` and a nested static JsonDeserializer, `oneOf` could easily be implemented for Jackson.  The generated code would follow this general pattern.
+
+```
+public class GENERATED_TYPE {
+  public static FIELD$JsonDeserializer extends JsonDeserializer<FIELD_TYPE> {
+    @Override public FIELD_TYPE deserialize(JsonParser jp, DeserializationContext ctxt) throws IOException, JsonProcessingException {
+        ObjectCodec codec = jp.getCodec();
+        TreeNode tree = jp.readValueAsTree();
+
+        // pick type here, continue parse with codec.
+  }
+  @JsonDeserialize(using=FIELD_NAME$JsonDeserializer.class)
+  private FIELD_TYPE FIELD_NAME;
+  ...
+}
+```
+
+### Supporting GSON
+
+GSON 2.3 introduced a `@ JsonAdapter` annotation.  This could be used to bind a property to a nested static `TypeAdapter` specifically for that type, in that context.  There is currently not an example for this.
