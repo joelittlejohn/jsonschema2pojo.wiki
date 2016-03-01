@@ -582,3 +582,36 @@ public class FooBar {
     private String internalStatus;
 }
 ```
+
+## javaName
+Using `javaName` rule allows you to define custom names for java bean properties instead of those inferred from the corresponding json property names. This also affects setters and getters.
+
+For example, the following schema:
+```json
+{
+  "type": "object",
+  "properties": {
+    "a": {
+      "javaName": "b",
+      "type": "string"
+    }
+  }
+}
+```
+will produce Java code similar to the following:
+```java
+public class MyClass {
+    @JsonProperty("a")
+    private String b;
+
+    @JsonProperty("a")
+    public String getB() {
+        return b;
+    }
+
+    @JsonProperty("a")
+    public void setB(String b) {
+        this.b = b;
+    }
+}
+```
