@@ -10,7 +10,7 @@ To compile, unit test, package, and run the integration test suite (the typical 
 
 `mvn clean verify`
 
-When contributing, you may often find unit tests (and TDD) helpful and you're free to add unit tests. **If you're adding/amending code generation features then integration tests (*end-to-end* tests that use an example schema to generate and compile Java code) are essential**. We can't merge pull requests unless they have integration test, since without tests your feature could be lost in a future release.
+When contributing, you may often find unit tests (and TDD) helpful and you're free to add unit tests. **If you're adding/amending code generation features then integration tests (*end-to-end* tests that use an example schema to generate and compile Java code) are essential**. We can't merge pull requests unless they have integration tests, since without tests your feature could be lost in a future release.
 
 ## 3. Rebase and keep a clean log
 
