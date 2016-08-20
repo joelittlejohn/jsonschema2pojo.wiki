@@ -10,8 +10,10 @@ To compile, unit test, package, and run the integration test suite (the typical 
 
 `mvn clean verify`
 
+## 3. Add integration tests
+
 When contributing, you may often find unit tests (and TDD) helpful and you're free to add unit tests. **If you're adding/amending code generation features then integration tests (*end-to-end* tests that use an example schema to generate and compile Java code) are essential**. We can't merge pull requests unless they have integration tests, since without tests your feature could be lost in a future release.
 
-## 3. Rebase and keep a clean log
+## 4. Rebase and keep a clean log
 
 Rebase against master often, if your pull request is stale it can't be merged. Rebase your commits into logical chunks, without errors (multiple commits are okay, but **squash minor commits that fix errors in earlier commits**). Force-push to your feature branch after you have rebased.
