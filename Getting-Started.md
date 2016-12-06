@@ -12,7 +12,7 @@ http://www.json-schema.org/address
 
 ## The Maven plugin
 
-The Maven plugin provides a [generate](http://joelittlejohn.github.io/jsonschema2pojo/site/0.4.27/generate-mojo.html) goal that attaches to the `generate-sources` phase by default. 
+The Maven plugin provides a [generate](http://joelittlejohn.github.io/jsonschema2pojo/site/0.4.28/generate-mojo.html) goal that attaches to the `generate-sources` phase by default. 
 
 For a quick example, place the [address schema](http://www.json-schema.org/address) into `src/main/resources/schema` and edit your pom.xml to include the following in the `<build>` section:
 ```xml
@@ -20,7 +20,7 @@ For a quick example, place the [address schema](http://www.json-schema.org/addre
             <plugin>
                 <groupId>org.jsonschema2pojo</groupId>
                 <artifactId>jsonschema2pojo-maven-plugin</artifactId>
-                <version>0.4.27</version>
+                <version>0.4.28</version>
                 <configuration>
                     <sourceDirectory>${basedir}/src/main/resources/schema</sourceDirectory>
                     <targetPackage>com.example.types</targetPackage>
@@ -81,9 +81,9 @@ For the full usage details, use the `--help` option:
 
 To invoke the *jsonschema2pojo* Ant task, you'll need to download the latest task itself, and some dependencies:
 
-- [jsonschema2pojo Ant task 0.4.27](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-ant/0.4.27/jsonschema2pojo-ant-0.4.27.jar)
-- [jsonschema2pojo CLI 0.4.27](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-cli/0.4.27/jsonschema2pojo-cli-0.4.27.jar)
-- [jsonschema2pojo Core 0.4.27](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-core/0.4.27/jsonschema2pojo-core-0.4.27.jar)
+- [jsonschema2pojo Ant task 0.4.28](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-ant/0.4.28/jsonschema2pojo-ant-0.4.28.jar)
+- [jsonschema2pojo CLI 0.4.28](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-cli/0.4.28/jsonschema2pojo-cli-0.4.28.jar)
+- [jsonschema2pojo Core 0.4.28](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-core/0.4.28/jsonschema2pojo-core-0.4.28.jar)
 - [CodeModel 2.4.1](http://repo1.maven.org/maven2/com/sun/codemodel/codemodel/2.4.1/codemodel-2.4.1.jar)
 - [Commons Lang 2.4](http://repo1.maven.org/maven2/commons-lang/commons-lang/2.4/commons-lang-2.4.jar)
 - [Jackson Core 2.0.0](http://repo2.maven.org/maven2/com/fasterxml/jackson/core/jackson-core/2.0.0/jackson-core-2.0.0.jar)
@@ -116,12 +116,12 @@ Now simply add a the `taskdef` task to your `build.xml` to make the jsonschema2p
 
 ## Using jsonschema2pojo within your Java project (embedded)
 
-To use the jsonschema2pojo API directly from a Java application you'll need to add the `jsonschema2pojo-core` jar to your build path. You can obtain this by [downloading the latest jar](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-core/0.4.27/jsonschema2pojo-core-0.4.27.jar) or by adding the following dependency to your Maven project:
+To use the jsonschema2pojo API directly from a Java application you'll need to add the `jsonschema2pojo-core` jar to your build path. You can obtain this by [downloading the latest jar](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-core/0.4.28/jsonschema2pojo-core-0.4.28.jar) or by adding the following dependency to your Maven project:
 ```xml
         <dependency>
             <groupId>org.jsonschema2pojo</groupId>
             <artifactId>jsonschema2pojo-core</artifactId>
-            <version>0.4.27</version>
+            <version>0.4.28</version>
         </dependency>
 ```
 If you're not using Maven, you'll need to gather some further dependencies:
