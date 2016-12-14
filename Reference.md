@@ -615,3 +615,42 @@ public class MyClass {
     }
 }
 ```
+
+## jsonFormat annotation
+This rule allows you to control which fields in the generated class have the `@JsonFormat` annotation and you can configure the pattern to use and the timezone as well.
+
+In the json schema, for a field of type date-time (or joda date, time, date-time), you can also include 2 new attributes: _customDateTimePattern_ and _customTimezone_. For example:
+```
+{
+    "type" : "object",
+    "properties" : {
+        "defaultFormat" : {
+            "type" : "string",
+            "format" : "date-time"
+        },
+        "customFormatDefaultTZ" : {
+            "type" : "string",
+            "format" : "date-time",
+            "customDateTimePattern" : "yyyy-MM-dd'T'HH:mm:ss"
+        },
+        "customFormatCustomTZ" : {
+            "type" : "string",
+            "format" : "date-time",
+            "customDateTimePattern" : "yyyy-MM-dd",
+            "customTimezone" : "PST"
+        }
+    }
+}
+```
+There is a global config option called **formatDateTimes** which you can set to true or false in maven configuration.
+
+1. If `formatDateTimes` is set to true and
+    * `customDateTimePattern` is not provided, `@JsonFormat` property is added to the field with pattern as `yyyy-MM-dd’T’HH:mm:ss.SSS`
+    * `customDateTimePattern` is provided, `@JsonFormat` property is added to the field with pattern provided in `customDateTimePattern` 
+2. If `formatDateTimes` is set to false and
+    * `customDateTimePattern` is not provided, `@JsonFormat` property is **not** added to the field 
+    * `customDateTimePattern` is provided, `@JsonFormat` property is added to the field with pattern provided in `customDateTimePattern` 
+
+(`customTimezone` is utilized in the same way as the logic described above. The default timezone is UTC.)
+
+Basically, the setting `formatDateTimes` controls whether we add `@JsonFormat` with pattern `yyyy-MM-dd’T'HH:mm:ss.SSS` and timezone `UTC` as default or not.
