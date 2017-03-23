@@ -85,7 +85,7 @@ When encountering the type attribute (e.g. for properties), jsonschema2pojo maps
 | `object` | _generated Java type_ |
 | `array` | `java.util.List` |
 | `array` (with `"uniqueItems":true`) | `java.util.Set` |
-| `null | `java.lang.Object` |
+| `null` | `java.lang.Object` |
 | `any` | `java.lang.Object` |
 
 When applying the `usePrimitives` option, the primitives `double`, `integer` and `boolean` will replace the wrapper types listed above. 
