@@ -616,41 +616,28 @@ public class MyClass {
 }
 ```
 
-## jsonFormat annotation
-This rule allows you to control which fields in the generated class have the `@JsonFormat` annotation and you can configure the pattern to use and the timezone as well.
+## customPattern/customTimezone
+Set a custom format pattern for date or date-time fields that will be used during serialization (if your binding library supports it). If you're using Jackson 2 this will cause an `@JsonFormat` annotation to be added. For 'date-time' fields you may also set a custom timezone (if you want to use a timezone other than UTC when writing out the date-time as a string).
 
-In the json schema, for a field of type date-time (or joda date, time, date-time), you can also include 2 new attributes: _customDateTimePattern_ and _customTimezone_. For example:
-```
+```json
 {
     "type" : "object",
     "properties" : {
-        "defaultFormat" : {
+        "dob" : {
             "type" : "string",
-            "format" : "date-time"
+            "format" : "date",
+            "customPattern" : "yy-MM-dd"
         },
-        "customFormatDefaultTZ" : {
+        "updatedDate" : {
             "type" : "string",
             "format" : "date-time",
-            "customDateTimePattern" : "yyyy-MM-dd'T'HH:mm:ss"
-        },
-        "customFormatCustomTZ" : {
-            "type" : "string",
-            "format" : "date-time",
-            "customDateTimePattern" : "yyyy-MM-dd",
-            "customTimezone" : "PST"
+            "customDateTimePattern" : "yyyy-MM-dd'T'HH:mm:ssZ",
+            "customTimezone": "PDT"
         }
     }
 }
 ```
-There is a global config option called **formatDateTimes** which you can set to true or false in maven configuration.
+There are two important things to note before using this extension property:
 
-1. If `formatDateTimes` is set to true and
-    * `customDateTimePattern` is not provided, `@JsonFormat` property is added to the field with pattern as `yyyy-MM-dd’T’HH:mm:ss.SSS`
-    * `customDateTimePattern` is provided, `@JsonFormat` property is added to the field with pattern provided in `customDateTimePattern` 
-2. If `formatDateTimes` is set to false and
-    * `customDateTimePattern` is not provided, `@JsonFormat` property is **not** added to the field 
-    * `customDateTimePattern` is provided, `@JsonFormat` property is added to the field with pattern provided in `customDateTimePattern` 
-
-(`customTimezone` is utilized in the same way as the logic described above. The default timezone is UTC.)
-
-Basically, the setting `formatDateTimes` controls whether we add `@JsonFormat` with pattern `yyyy-MM-dd’T'HH:mm:ss.SSS` and timezone `UTC` as default or not.
+1. If you set the **formatDates**/**formatDateTimes** global config options to `true`, you'll get default ISO-8601/RFC 3339 formatting without having to set these custom properties.
+1. You should be aware that setting a custom date or date-time pattern may mean that the JSON content you produce is not valid according to the rules of JSON Schema.
