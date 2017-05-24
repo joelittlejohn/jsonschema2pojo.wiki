@@ -56,7 +56,7 @@ At present the generated types depend on Commons Lang for `equals`, `hashCode` a
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
-            <version>2.0.0</version>
+            <version>2.5.4</version>
         </dependency>
 ```
 Finally, on running `mvn package` you'll see a newly generated file `target/java-gen/com/example/types/Address.java`. You should also notice that the `com.example.types.Address` class has been compiled and included in your project bundle.
@@ -86,9 +86,9 @@ To invoke the *jsonschema2pojo* Ant task, you'll need to download the latest tas
 - [jsonschema2pojo Core 0.4.35](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-core/0.4.35/jsonschema2pojo-core-0.4.35.jar)
 - [CodeModel 2.4.1](http://repo1.maven.org/maven2/com/sun/codemodel/codemodel/2.4.1/codemodel-2.4.1.jar)
 - [Commons Lang 2.4](http://repo1.maven.org/maven2/commons-lang/commons-lang/2.4/commons-lang-2.4.jar)
-- [Jackson Core 2.0.0](http://repo2.maven.org/maven2/com/fasterxml/jackson/core/jackson-core/2.0.0/jackson-core-2.0.0.jar)
-- [Jackson Databind 2.0.0](http://repo2.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.0.0/jackson-databind-2.0.0.jar)
-- [Jackson Annotations 2.0.0](http://repo2.maven.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.0.0/jackson-annotations-2.0.0.jar)
+- [Jackson Core 2.5.4](http://repo2.maven.org/maven2/com/fasterxml/jackson/core/jackson-core/2.5.4/jackson-core-2.5.4.jar)
+- [Jackson Databind 2.5.4](http://repo2.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.5.4/jackson-databind-2.5.4.jar)
+- [Jackson Annotations 2.5.4](http://repo2.maven.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.5.4/jackson-annotations-2.5.4.jar)
 
 Either place the downloaded jars in `$ANT_HOME/lib`, or place them in a folder of your choosing.
 
@@ -127,9 +127,9 @@ To use the jsonschema2pojo API directly from a Java application you'll need to a
 If you're not using Maven, you'll need to gather some further dependencies:
 - [CodeModel 2.4.1](http://repo1.maven.org/maven2/com/sun/codemodel/codemodel/2.4.1/codemodel-2.4.1.jar)
 - [Commons Lang 2.4](http://repo1.maven.org/maven2/commons-lang/commons-lang/2.4/commons-lang-2.4.jar)
-- [Jackson Core 2.0.0](http://repo2.maven.org/maven2/com/fasterxml/jackson/core/jackson-core/2.0.0/jackson-core-2.0.0.jar)
-- [Jackson Databind 2.0.0](http://repo2.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.0.0/jackson-databind-2.0.0.jar)
-- [Jackson Annotations 2.0.0](http://repo2.maven.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.0.0/jackson-annotations-2.0.0.jar)
+- [Jackson Core 2.5.4](http://repo2.maven.org/maven2/com/fasterxml/jackson/core/jackson-core/2.5.4/jackson-core-2.5.4.jar)
+- [Jackson Databind 2.5.4](http://repo2.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.5.4/jackson-databind-2.5.4.jar)
+- [Jackson Annotations 2.5.4](http://repo2.maven.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.5.4/jackson-annotations-2.5.4.jar)
 
 Now you're ready to use the jsonschema2pojo schema mapper in your code:
 
