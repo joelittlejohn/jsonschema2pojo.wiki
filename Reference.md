@@ -641,3 +641,26 @@ There are two important things to note before using this extension property:
 
 1. If you set the **formatDates**/**formatDateTimes** global config options to `true`, you'll get default ISO-8601/RFC 3339 formatting without having to set these custom properties.
 1. You should be aware that setting a custom date or date-time pattern may mean that the JSON content you produce is not valid according to the rules of JSON Schema.
+
+## excludedFromEqualsAndHashCode
+
+You can specify which fields should be omitted in the generated `equals()` and `hashCode()` methods using the `excludedFromEqualsAndHashCode` rule. These fields can be either listed in an object-level array or flagged individually.
+
+This option is only meaningful if `equals()` and `hashCode()` generation is enabled.
+
+```json
+{
+  "type": "object",
+  "excludedFromEqualsAndHashCode" : [ "excludedByArray" ],
+  "properties": {
+    "notExcluded" : {
+      "type" : "string"
+    },
+    "excludedByProperty" : {
+      "type" : "string",
+      "excludedFromEqualsAndHashCode" : true
+    }
+}
+```
+
+In the above example, only `notExcluded` will be inlcuded in `equals()` and `hashCode()`.
