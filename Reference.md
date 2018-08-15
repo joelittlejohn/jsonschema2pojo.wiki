@@ -374,7 +374,9 @@ Supported protocols:
 
 - http://, https://
 - file://
-- classpath:, resource:, java: (all synonyms used to resolve schemas from the classpath)
+- classpath:, resource:, java: (all synonyms used to resolve schemas from the classpath). 
+
+**Note:** If you want to refer to classpath resources from the **current** Maven module, you will need to bind jsonschema2pojo to a later phase. By default jsonschema2pojo is bound to `generate-sources` but if you want resources present in the current module to be on the classpath when the plugin executes, then you should bind jsonschema2pojo to the `process-resources` phase.
 
 For example, to refer to another document in the same directory which will provide the definition of a 'user' object, you might create a schema like:
 ```json
