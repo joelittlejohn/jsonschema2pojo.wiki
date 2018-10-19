@@ -8,7 +8,7 @@ There are currently **five** ways to use jsonschema2pojo:
 
 First though, we need to create a valid JSON Schema document. If you don't have one to hand, you can use the Address example found here: 
 
-http://www.json-schema.org/address
+http://json-schema.org/learn/examples/address.schema.json
 
 ## The Maven plugin
 
