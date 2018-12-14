@@ -158,7 +158,7 @@ produces:
     
     }
 ```
-Where the additionalProperties schema species a type `object`, map values will be restricted to instances of a newly generated Java type. If the given schema does not specify the =javaType= property, the name of the newly generated type will be derived from the parent type name and the suffix 'Property'.
+Where the additionalProperties schema species a type `object`, map values will be restricted to instances of a newly generated Java type. If the given schema does not specify the `javaType` property, the name of the newly generated type will be derived from the parent type name and the suffix 'Property'.
 
 So, schema file myObject.json like:
 ```json
@@ -494,7 +494,9 @@ will result in two generated Java types:
 - `com.example.Parent`
 - `com.other.package.CustomChildName`
 
-The javaType property also allows **existing** Java types to be used in your POJOs. If the value of javaType refers to an existing class or interface on the classpath, then that class/interface will be used (a new Java type will not be generated).
+## existingJavaType
+
+The existingJavaType property allows **existing** Java types to be used in your POJOs. The value of existingJavaType should refer to an existing class or interface, and that class/interface will not be generated.
 
 When referencing existing classes, it's also possible to supply generic type arguments, for instance:
 
@@ -503,7 +505,7 @@ When referencing existing classes, it's also possible to supply generic type arg
         "type" : "object",
         "properties" : {
             "myProperty" : {
-                "javaType" : "java.util.Map<String,Integer>",
+                "existingJavaType" : "java.util.Map<String,Integer>",
                 "type" : "object"
             }
         }
