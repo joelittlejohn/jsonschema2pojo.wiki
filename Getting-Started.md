@@ -138,7 +138,7 @@ Now you're ready to use the jsonschema2pojo schema mapper in your code:
 
 JCodeModel codeModel = new JCodeModel();
 
-URL source = new URL("file:///path/to/my/schema.json");
+URL source = Example.class.getResource("/schema/required.json");
 
 GenerationConfig config = new DefaultGenerationConfig() {
 @Override
@@ -150,7 +150,7 @@ return true;
 SchemaMapper mapper = new SchemaMapper(new RuleFactory(config, new Jackson2Annotator(config), new SchemaStore()), new SchemaGenerator());
 mapper.generate(codeModel, "ClassName", "com.example", source);
 
-codeModel.build(new File("output"));
+codeModel.build(Files.createTempDirectory("required").toFile());
 
 ```
 [//]: # (END EXAMPLE)
