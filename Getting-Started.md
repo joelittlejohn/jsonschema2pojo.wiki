@@ -69,7 +69,7 @@ https://github.com/joelittlejohn/jsonschema2pojo/releases
 
 Extract the release, you should see some jsonschema2pojo jar files, a lib folder and two scripts (bash and bat).
 
-We'll use the example address schema to generate our types. Download [the address schema](http://www.json-schema.org/address), and invoke jsonschema2pojo like:
+We'll use the example address schema to generate our types. Download [the address schema](http://json-schema.org/learn/examples/address.schema.json), and invoke jsonschema2pojo like:
 
 `jsonschema2pojo --source address --target java-gen`
 
