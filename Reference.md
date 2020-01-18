@@ -513,6 +513,7 @@ When referencing existing classes, it's also possible to supply generic type arg
 ```
 
 ## javaEnumNames
+**NOTE: You must only use one of `javaEnumNames` or `javaEnums`, the later being a more robust extension.**
 
 Any schema that makes use of `enum` may include `javaEnumNames`. This property allows you to take control of naming your Java enum constants and avoid relying on auto-generated names.
 
@@ -535,7 +536,87 @@ Then you'll see a generated type like:
 ```java
 public enum Foo {
     HIGH("H"),
-    LOW("L") 
+    LOW("L");
+    ...
+}
+```
+
+## javaEnums
+**NOTE: You must only use one of `javaEnumNames` or `javaEnums`, the later being a more robust extension.**
+
+Any schema that makes use of `enum` may include `javaEnums`. This property allows you to take control of naming your Java enum constants and avoid relying on auto-generated names and add per-enum constant documentation with [title](Reference#wiki-title) and [description](Reference#wiki-description).
+
+If your schema includes `javaEnumNames` like:
+```json
+{
+	"$id": "https://cubrc.org/rigors/schemas/common/com/examples/Digits.schema.json",
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "string",
+	"enum": ["1", "2", "3", "4"],
+	"javaEnums": [
+		{
+			"name": "ONE",
+			"title": "The first number.",
+			"description": "1 (one, also called unit, unity, and (multiplicative) identity) is a number, and a numerical digit used to represent that number in numerals. (https://en.wikipedia.org/wiki/1)"
+		},
+		{
+			"name": "TWO",
+			"title": "The second number.",
+			"description": "2 (two) is a number, numeral, and glyph. \n\nIt is the natural number following 1 and preceding 3. (https://en.wikipedia.org/wiki/2)"
+		}, {
+			"name": "THREE",
+			"title": "The third number.",
+			"description": "3 (three) is a number, numeral, and glyph. It is the natural number following 2 and preceding 4. (https://en.wikipedia.org/wiki/3)"
+		}, {
+			"name": "FOUR",
+			"title": "The fourth number.",
+			"description": "4 (four) is a number, numeral, and glyph. It is the natural number following 3 and preceding 5. (https://en.wikipedia.org/wiki/4)"
+		}
+	],
+	"additionalProperties": false,
+	"required": [],
+	"definitions": {}
+}
+```
+
+Then you'll see a generated type like:
+
+```java
+public enum Digits {
+
+    /**
+     * The first number.
+     * <p>
+     *  1 (one, also called unit, unity, and (multiplicative) identity) is a number, and a numerical digit used to represent that number in numerals. (https://en.wikipedia.org/wiki/1)
+     * 
+     */
+    ONE("1"),
+
+    /**
+     * The second number.
+     * <p>
+     *  2 (two) is a number, numeral, and glyph. 
+     * 
+     * It is the natural number following 1 and preceding 3. (https://en.wikipedia.org/wiki/2)
+     * 
+     */
+    TWO("2"),
+
+    /**
+     * The third number.
+     * <p>
+     *  3 (three) is a number, numeral, and glyph. It is the natural number following 2 and preceding 4. (https://en.wikipedia.org/wiki/3)
+     * 
+     */
+    THREE("3"),
+
+    /**
+     * The fourth number.
+     * <p>
+     *  4 (four) is a number, numeral, and glyph. It is the natural number following 3 and preceding 5. (https://en.wikipedia.org/wiki/4)
+     * 
+     */
+    FOUR("4");
     ...
 }
 ```
