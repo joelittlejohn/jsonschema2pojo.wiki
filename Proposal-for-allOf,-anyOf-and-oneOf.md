@@ -146,18 +146,33 @@ Custom deserialization will be required to handle `oneOf`, since properties can 
 Using a combination of `@ JsonProperty` and a nested static JsonDeserializer, `oneOf` could easily be implemented for Jackson.  The generated code would follow this general pattern.
 
 ```
-public class GENERATED_TYPE {
-  public static FIELD$JsonDeserializer extends JsonDeserializer<FIELD_TYPE> {
-    @Override public FIELD_TYPE deserialize(JsonParser jp, DeserializationContext ctxt) throws IOException, JsonProcessingException {
-        ObjectCodec codec = jp.getCodec();
-        TreeNode tree = jp.readValueAsTree();
+  JCodeModel codeModel = new JCodeModel();
+        try {
+            URL source= new URL("file:src/main/resources/schema/DummyApi.json");
+            GenerationConfig config = new DefaultGenerationConfig() {
+                @Override
+                public boolean isGenerateBuilders() {
+                    return true;
+                }
+                public SourceType getSourceType(){
+                    return SourceType.JSON;
+                }
+            };
+            SchemaMapper mapper =new SchemaMapper(new RuleFactory(config, new GsonAnnotator(config), new SchemaStore()), new SchemaGenerator());
+            mapper.generate(codeModel, "Accession", "com.pojogenerated", source);
+            File dir = new File("src/main/java");
+            if(dir.exists()){
+                System.out.println("dir available");
+                codeModel.build(dir);
+            }else{
+                System.out.println("dir not available");
+            }
 
-        // pick type here, continue parse with codec.
-  }
-  @JsonDeserialize(using=FIELD_NAME$JsonDeserializer.class)
-  private FIELD_TYPE FIELD_NAME;
-  ...
-}
+        } catch (MalformedURLException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 ```
 
 ### Supporting GSON
