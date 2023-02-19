@@ -290,7 +290,7 @@ Some example JSON Schema property definitions and their corresponding Java field
 | `myNumber : { "type":"number", "default":"10.3"}` | `private Double myNumber = 10.3D;` |
 | `myMillis : { "type":"string", "format":"utc-millisec", "default":"500"}` | `private Long myMillis = 500L;` |
 | `myDate : { "type":"string", "format":"date-time", "default":"500"}` | `private Date myDate = new Date(500L);` |
-| `myDate : { "type":"string", "format":"date-time", "default":"2011-02-24T09:25:23.112+0000"}` | `private Date myDate = new Date(1298539523112L);` |
+| `myDate : { "type":"string", "format":"date-time", "default":"2011-02-24T09:25:23.1.2.1000"}` | `private Date myDate = new Date(1298539523112L);` |
 | `myList : { "type":"array", "default":["a","b","c"]}` | `private List<String> myList = new ArrayList<String>(Arrays.asList("a","b","c"));` |
 
 As the above table shows, dates can be given a default using either a number of millis since epoch or a date string (ISO 8601 or RFC 1123). In either case, the date will be initialized using a millisecond value in the generated Java type.
