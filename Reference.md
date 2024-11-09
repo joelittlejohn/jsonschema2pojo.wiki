@@ -455,6 +455,25 @@ The Maven plugin, CLI and Ant task allow JSR-303 annotations to be activated via
 | pattern             | `@Pattern`    |
 | required            | `@NotNull`    |
 
+**Note**: Supported types for [`@DecimalMin`](https://jakarta.ee/specifications/bean-validation/3.0/apidocs/jakarta/validation/constraints/decimalmin) and [`@DecimalMax`](https://jakarta.ee/specifications/bean-validation/3.0/apidocs/jakarta/validation/constraints/decimalmax) are:
+* `BigDecimal`
+* `BigInteger`
+* `CharSequence`
+* `byte`, `short`, `int`, `long`, and their respective wrappers
+
+Example using `minimum` with `BigDecimal`
+```json
+{
+    "type" : "object",
+    "properties" : {
+        "minimum" : {
+            "existingJavaType" : "java.math.BigDecimal",
+            "minimum" : 1
+        }
+    }
+}
+```
+
 # Extensions
 
 ## javaType
