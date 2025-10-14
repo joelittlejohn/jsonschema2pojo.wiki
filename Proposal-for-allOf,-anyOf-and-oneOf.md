@@ -137,6 +137,54 @@ Currently, I do not know the best way to resolve this elegantly.  Fully collapsi
 }
 ```
 
+### Deep References Bypassing Applicators
+
+The current implementation relies upon each URI having one unique representation, but this is not the case when applicators like `allOf` are applied.  For example, consider these two schemas:
+
+```
+{
+  "$id": "a.json",
+  "type": "object",
+  "properties": {
+    "child": {
+      "type": "object",
+      "properties": {
+         "grandchild": {
+           "type": "string"
+         }
+      }
+    }
+  },
+  "allOf": [
+    "properties": {
+      "child": {
+        "properties": {
+          "grandchild": {
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  ]
+}
+```
+
+```
+{
+  "$id": "b.json",
+  "type": "object",
+  "properties": {
+    "child": {
+      "$ref": "a.json#/properties/child"
+    }
+  }
+}
+```
+
+Here, we need to generate the child in two different ways.  First, we need a `child` type that has a `grandchild` property of type `String` and in the other we need to generate a `grandchild` property of type `DateTime`, since the `allOf` is bypassed with the deep reference.
+
+This situation breaks the assumption that each URI has a unique representation.  This assumption is deep down in the architecture and attempts to work around it in the Rule implementations have shown problems with the representation of `Schema` in the project and different service classes like the `FragmentResolver`.  The entire rule implementation depends on the ability to encounter a schema and find all of its properties in that schema, without some other schema being able to impact those properties.
+
 ## Deserializing Types
 
 Custom deserialization will be required to handle `oneOf`, since properties can only specify one type.  To accomplish this, the needed deserialization code will be statically generated in the generated types.
