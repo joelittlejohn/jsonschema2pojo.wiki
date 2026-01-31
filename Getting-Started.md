@@ -76,7 +76,7 @@ For the full usage details, use the `--help` option:
 
 `jsonschema2pojo --help`
 
-## The Ant task
+## The Ant task (up to 1.2.x only, not available 1.30+)
 
 To invoke the *jsonschema2pojo* Ant task, you'll need to download the latest task itself, and some dependencies:
 
