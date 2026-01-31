@@ -76,43 +76,6 @@ For the full usage details, use the `--help` option:
 
 `jsonschema2pojo --help`
 
-## The Ant task (up to 1.2.x only, not available 1.30+)
-
-To invoke the *jsonschema2pojo* Ant task, you'll need to download the latest task itself, and some dependencies:
-
-- [jsonschema2pojo Ant task 1.2.2](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-ant/1.2.2/jsonschema2pojo-ant-1.2.2.jar)
-- [jsonschema2pojo CLI 1.2.2](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-cli/1.2.2/jsonschema2pojo-cli-1.2.2.jar)
-- [jsonschema2pojo Core 1.2.2](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-core/1.2.2/jsonschema2pojo-core-1.2.2.jar)
-- [CodeModel 2.4.1](http://repo1.maven.org/maven2/com/sun/codemodel/codemodel/2.4.1/codemodel-2.4.1.jar)
-- [Commons Lang 2.4](http://repo1.maven.org/maven2/commons-lang/commons-lang/2.4/commons-lang-2.4.jar)
-- [Jackson Core 2.5.4](http://repo2.maven.org/maven2/com/fasterxml/jackson/core/jackson-core/2.5.4/jackson-core-2.5.4.jar)
-- [Jackson Databind 2.5.4](http://repo2.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.5.4/jackson-databind-2.5.4.jar)
-- [Jackson Annotations 2.5.4](http://repo2.maven.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.5.4/jackson-annotations-2.5.4.jar)
-
-Either place the downloaded jars in `$ANT_HOME/lib`, or place them in a folder of your choosing.
-
-Now simply add a the `taskdef` task to your `build.xml` to make the jsonschema2pojo task available. Once the `taskdef` has been added, you can invoke the task. E.g.
-```xml
-    <?xml version="1.0" encoding="UTF-8"?>
-    <project name="myproject" default="generate">
-    
-        <taskdef name="jsonschema2pojo" classname="org.jsonschema2pojo.ant.Jsonschema2PojoTask">
-            <classpath> <!-- classpath only required if jars have *NOT* been added to $ANT_HOME/lib -->
-                <fileset dir="my-downloaded-libs">
-                    <include name="**/*.jar" />
-                </fileset>
-            </classpath>
-        </taskdef>
-    
-        <target name="generate">
-            <jsonschema2pojo source="address.json" 
-                             targetDirectory="build/generated-types" 
-                             targetPackage="com.example"/>
-        </target>
-    
-    </project>
-```
-
 ## Using jsonschema2pojo within your Java project (embedded)
 
 To use the jsonschema2pojo API directly from a Java application you'll need to add the `jsonschema2pojo-core` jar to your build path. You can obtain this by [downloading the latest jar](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-core/1.2.2/jsonschema2pojo-core-1.2.2.jar) or by adding the following dependency to your Maven project:
