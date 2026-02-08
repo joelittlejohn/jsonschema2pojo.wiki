@@ -11,7 +11,7 @@ https://json-schema.org/learn/json-schema-examples#address
 
 ## The Maven plugin
 
-The Maven plugin provides a [generate](http://joelittlejohn.github.io/jsonschema2pojo/site/1.3.2/generate-mojo.html) goal that attaches to the `generate-sources` phase by default. 
+The Maven plugin provides a [generate](http://joelittlejohn.github.io/jsonschema2pojo/site/1.3.3/generate-mojo.html) goal that attaches to the `generate-sources` phase by default. 
 
 For a quick example, place the [address schema](http://json-schema.org/learn/examples/address.schema.json) into `src/main/resources/schema` and edit your pom.xml to include the following in the `<build>` section:
 ```xml
@@ -19,7 +19,7 @@ For a quick example, place the [address schema](http://json-schema.org/learn/exa
             <plugin>
                 <groupId>org.jsonschema2pojo</groupId>
                 <artifactId>jsonschema2pojo-maven-plugin</artifactId>
-                <version>1.3.2</version>
+                <version>1.3.3</version>
                 <configuration>
                     <sourceDirectory>${basedir}/src/main/resources/schema</sourceDirectory>
                     <targetPackage>com.example.types</targetPackage>
@@ -78,12 +78,12 @@ For the full usage details, use the `--help` option:
 
 ## Using jsonschema2pojo within your Java project (embedded)
 
-To use the jsonschema2pojo API directly from a Java application you'll need to add the `jsonschema2pojo-core` jar to your build path. You can obtain this by [downloading the latest jar](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-core/1.3.2/jsonschema2pojo-core-1.3.2.jar) or by adding the following dependency to your Maven project:
+To use the jsonschema2pojo API directly from a Java application you'll need to add the `jsonschema2pojo-core` jar to your build path. You can obtain this by [downloading the latest jar](http://repo1.maven.org/maven2/org/jsonschema2pojo/jsonschema2pojo-core/1.3.3/jsonschema2pojo-core-1.3.3.jar) or by adding the following dependency to your Maven project:
 ```xml
         <dependency>
             <groupId>org.jsonschema2pojo</groupId>
             <artifactId>jsonschema2pojo-core</artifactId>
-            <version>1.3.2</version>
+            <version>1.3.3</version>
         </dependency>
 ```
 If you're not using Maven, you'll need to gather some further dependencies:
