@@ -444,7 +444,7 @@ which produces Java code similar to:
 
 ## minimum/maximum, minItems/maxItems, minLength/maxLength, required, pattern
 
-The Maven plugin, CLI and Ant task allow JSR-303 annotations to be activated via a config argument. When activated, the following JSR-303 annotations will be generated:
+The Maven plugin, Gradle plugin and CLI allow JSR-303 annotations to be activated via a config argument. When activated, the following JSR-303 annotations will be generated:
 
 | Schema rule         | Annotation    |
 | ------------------- | ------------- |
